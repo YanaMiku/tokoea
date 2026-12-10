@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ea-01",
+    "name": "Gemini AI Trader",
+    "price": 450000,
+    "category": "AI Trading",
+    "badge": "AI Core v4",
+    "description": "Expert Advisor berbasis analisis pola multi-timeframe dan adaptasi volatilitas otomatis untuk eksekusi presisi.",
+    "image": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&h=600&q=80",
+    "shopeeUrl": "https://shopee.co.id/yanamiku/gemini-ai-trader"
+  },
+  {
+    "id": "ea-02",
+    "name": "Hydra Grid",
+    "price": 350000,
+    "category": "Grid & Averaging",
+    "badge": "Multi-Pair",
+    "description": "Sistem grid dinamis dengan jarak step adaptif dan proteksi drawdown terintegrasi untuk pasar ranging maupun tren.",
+    "image": "https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=600&h=600&q=80",
+    "shopeeUrl": "https://shopee.co.id/yanamiku/hydra-grid"
+  },
+  {
+    "id": "ea-03",
+    "name": "News EA",
+    "price": 280000,
+    "category": "News & Momentum",
+    "badge": "High Impact",
+    "description": "Otomatisasi pending order straddle dan filter kalender ekonomi berimpak tinggi dengan perlindungan slippage & spread.",
+    "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&h=600&q=80",
+    "shopeeUrl": "https://shopee.co.id/yanamiku/news-ea"
+  },
+  {
+    "id": "ea-04",
+    "name": "Copy Trade EA",
+    "price": 250000,
+    "category": "Trade Utility",
+    "badge": "Zero Latency",
+    "description": "Menyalin posisi antar akun MetaTrader secara instan dengan pengaturan lot proporsional, reverse mode, dan filter simbol.",
+    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&h=600&q=80",
+    "shopeeUrl": "https://shopee.co.id/yanamiku/copy-trade-ea"
+  },
+  {
+    "id": "ea-05",
+    "name": "Trade Manager Panel",
+    "price": 200000,
+    "category": "Trade Utility",
+    "badge": "One-Click UI",
+    "description": "Panel kontrol visual di chart untuk kalkulasi lot otomatis berdasarkan persentase risiko, partial close, dan breakeven cepat.",
+    "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&h=600&q=80",
+    "shopeeUrl": "https://shopee.co.id/yanamiku/trade-manager-panel"
+  },
+  {
+    "id": "ea-06",
+    "name": "Trailing Stop EA",
+    "price": 150000,
+    "category": "Trade Utility",
+    "badge": "Auto Lock",
+    "description": "Mengunci profit secara otomatis mengikuti pergerakan harga menggunakan mode ATR, candle high/low, atau step poin tetap.",
+    "image": "https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=600&h=600&q=80",
+    "shopeeUrl": "https://shopee.co.id/yanamiku/trailing-stop-ea"
+  },
+  {
+    "id": "ea-07",
+    "name": "Retest Averaging EA",
+    "price": 320000,
+    "category": "Grid & Averaging",
+    "badge": "Smart Zone",
+    "description": "Strategi averaging cerdas yang membuka posisi tambahan saat harga melakukan retest valid pada area Support & Resistance.",
+    "image": "https://images.unsplash.com/photo-1640340434855-6084b1f4901c?auto=format&fit=crop&w=600&h=600&q=80",
+    "shopeeUrl": "https://shopee.co.id/yanamiku/retest-averaging-ea"
+  },
+  {
+    "id": "ea-08",
+    "name": "Hitter EA",
+    "price": 390000,
+    "category": "News & Momentum",
+    "badge": "Scalper Pro",
+    "description": "Algoritma scalping momentum cepat yang mendeteksi lonjakan volume dan breakout jangka pendek pada sesi pasar utama.",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&h=600&q=80",
+    "shopeeUrl": "https://shopee.co.id/yanamiku/hitter-ea"
+  },
+  {
+    "id": "ea-09",
+    "name": "TeleWeb EA",
+    "price": 300000,
+    "category": "AI Trading",
+    "badge": "Cloud Bridge",
+    "description": "Integrasi sinyal Telegram dan webhook ke MetaTrader dengan parser otomatis untuk entry, SL, TP, dan laporan screenshot.",
+    "image": "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&h=600&q=80",
+    "shopeeUrl": "https://shopee.co.id/yanamiku/teleweb-ea"
+  }
+]
