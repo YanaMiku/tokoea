@@ -196,6 +196,61 @@
       background: radial-gradient(circle, rgba(23, 54, 245, 0.06) 0%, rgba(255, 199, 9, 0.08) 55%, transparent 75%);
     }
 
+    /* Layered Animated Wave Section Separators */
+    .wave-divider {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .wave-divider svg {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 54px;
+    }
+
+    @media (min-width: 640px) {
+      .wave-divider svg {
+        height: 76px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .wave-divider svg {
+        height: 92px;
+      }
+    }
+
+    @keyframes waveDriftSlow {
+      0%, 100% {
+        transform: translateX(0);
+      }
+      50% {
+        transform: translateX(-18px);
+      }
+    }
+
+    @keyframes waveDriftReverse {
+      0%, 100% {
+        transform: translateX(-12px);
+      }
+      50% {
+        transform: translateX(14px);
+      }
+    }
+
+    .wave-layer-animate {
+      animation: waveDriftSlow 11s ease-in-out infinite;
+    }
+
+    .wave-layer-animate-rev {
+      animation: waveDriftReverse 14s ease-in-out infinite;
+    }
+
     /* Hide Horizontal Scrollbar on Category Pills */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -263,7 +318,9 @@
       .site-header.is-popup,
       .glass-card,
       .tw-char,
-      .tw-caret {
+      .tw-caret,
+      .wave-layer-animate,
+      .wave-layer-animate-rev {
         transition: none !important;
         animation: none !important;
       }
@@ -399,7 +456,7 @@
 
   <main class="relative z-10 flex-grow">
     <!-- 3. HERO SECTION & CTA ROW (SHOPEE & TELEGRAM BESIDE JELAJAHI KATALOG) -->
-    <section id="home" class="pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+    <section id="home" class="pt-10 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
@@ -523,13 +580,6 @@
                     aria-label="Visualisasi animasi 3 sumber jaringan saraf yang menyebar menjadi 60 helai serat bercahaya menuju matriks biner"
                   ></canvas>
                 </div>
-
-                <!-- Interactive Footer Signal Bar -->
-                <div class="px-3.5 py-2 border-t border-[#DBEAFE] bg-[#FFFFFF]/95 backdrop-blur-sm flex items-center justify-end text-[10px] font-mono">
-                  <span id="nn-dominant-signal" class="text-[#0B1D6E] bg-[#FFC709] px-2 py-0.5 rounded font-extrabold">
-                    SIGNAL: BUY (98.4%)
-                  </span>
-                </div>
               </div>
 
               <!-- Live Telemetry Metrics Bar -->
@@ -560,8 +610,47 @@
       </div>
     </section>
 
+    <!-- WAVE SEPARATOR 1: HERO (PURE WHITE) -> KATALOG (#F5F8FF) -->
+    <div class="wave-divider bg-transparent" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="waveGoldAccent1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1736F5" stop-opacity="0.18" />
+            <stop offset="50%" stop-color="#FFC709" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#1736F5" stop-opacity="0.18" />
+          </linearGradient>
+        </defs>
+        <!-- Back Soft Cobalt Wave -->
+        <path
+          class="wave-layer-animate"
+          d="M-40,42 C240,115 480,-8 760,56 C1040,120 1240,18 1480,52 L1480,120 L-40,120 Z"
+          fill="#DBEAFE"
+          fill-opacity="0.58"
+        />
+        <!-- Middle Golden-Blue Ribbon Wave -->
+        <path
+          class="wave-layer-animate-rev"
+          d="M-40,66 C280,10 540,112 820,48 C1080,-10 1280,92 1480,44 L1480,120 L-40,120 Z"
+          fill="url(#waveGoldAccent1)"
+        />
+        <!-- Foreground Katalog Surface Wave -->
+        <path
+          d="M0,78 C320,126 620,26 960,74 C1180,104 1330,62 1440,56 L1440,120 L0,120 Z"
+          fill="#F5F8FF"
+        />
+        <!-- Crisp Luminous Crest Line -->
+        <path
+          d="M0,78 C320,126 620,26 960,74 C1180,104 1330,62 1440,56"
+          fill="none"
+          stroke="#1736F5"
+          stroke-opacity="0.22"
+          stroke-width="2"
+        />
+      </svg>
+    </div>
+
     <!-- 4. PRODUCT CATALOG SECTION (SHOPEE-STYLE E-COMMERCE GRID) -->
-    <section id="katalog" class="py-12 sm:py-16 border-t border-[#DBEAFE] bg-[#F5F8FF]/75">
+    <section id="katalog" class="py-12 sm:py-16 bg-[#F5F8FF]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Section Title & Live Counter -->
@@ -767,8 +856,47 @@
       </div>
     </section>
 
-    <!-- 5. MENGAPA MEMILIH KAMI / TENTANG KAMI (3 PILLARS — ZERO DUPLICATE SHOPEE/TELEGRAM BUTTONS) -->
-    <section id="tentang-kami" class="py-14 sm:py-20 border-t border-[#DBEAFE] bg-[#FFFFFF] reveal-section">
+    <!-- WAVE SEPARATOR 2: KATALOG (#F5F8FF) -> TENTANG KAMI (PURE WHITE) -->
+    <div class="wave-divider bg-[#F5F8FF]" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="waveGoldAccent2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFC709" stop-opacity="0.32" />
+            <stop offset="50%" stop-color="#1736F5" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="#FFC709" stop-opacity="0.32" />
+          </linearGradient>
+        </defs>
+        <!-- Back Soft Blue Wave -->
+        <path
+          class="wave-layer-animate-rev"
+          d="M-40,36 C260,108 540,-12 860,54 C1120,108 1310,22 1480,48 L1480,120 L-40,120 Z"
+          fill="#DBEAFE"
+          fill-opacity="0.65"
+        />
+        <!-- Middle Golden-Cobalt Ribbon Wave -->
+        <path
+          class="wave-layer-animate"
+          d="M-40,62 C220,14 520,106 840,42 C1100,-12 1300,88 1480,50 L1480,120 L-40,120 Z"
+          fill="url(#waveGoldAccent2)"
+        />
+        <!-- Foreground Pure White Surface Wave -->
+        <path
+          d="M0,70 C280,18 580,114 920,62 C1160,24 1320,86 1440,68 L1440,120 L0,120 Z"
+          fill="#FFFFFF"
+        />
+        <!-- Crisp Luminous Crest Line -->
+        <path
+          d="M0,70 C280,18 580,114 920,62 C1160,24 1320,86 1440,68"
+          fill="none"
+          stroke="#1736F5"
+          stroke-opacity="0.18"
+          stroke-width="2"
+        />
+      </svg>
+    </div>
+
+    <!-- 5. MENGAPA MEMILIH KAMI / TENTANG KAMI (3 PILLARS) -->
+    <section id="tentang-kami" class="py-12 sm:py-16 bg-[#FFFFFF] reveal-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mb-10">
           <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#1736F5] uppercase tracking-wider mb-1.5">
@@ -836,10 +964,40 @@
     </section>
   </main>
 
-  <!-- 6. CLEAN FOOTER (CRISP WHITE & SOFT BLUE — ZERO DUPLICATE SHOPEE/TELEGRAM BUTTONS) -->
-  <footer class="relative z-10 bg-[#F5F8FF] border-t border-[#DBEAFE] reveal-section">
-    <div class="h-1 w-full bg-gradient-to-r from-[#1736F5] via-[#FFC709] to-[#1736F5]"></div>
+  <!-- WAVE SEPARATOR 3: TENTANG KAMI (PURE WHITE) -> FOOTER (#F5F8FF) -->
+  <div class="wave-divider bg-[#FFFFFF]" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="waveFooterGold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1736F5" />
+          <stop offset="50%" stop-color="#FFC709" />
+          <stop offset="100%" stop-color="#1736F5" />
+        </linearGradient>
+      </defs>
+      <!-- Soft Blue Back Wave -->
+      <path
+        class="wave-layer-animate"
+        d="M-40,48 C300,112 600,4 940,62 C1180,102 1340,34 1480,58 L1480,120 L-40,120 Z"
+        fill="#DBEAFE"
+        fill-opacity="0.65"
+      />
+      <!-- Foreground Footer Surface Wave -->
+      <path
+        d="M0,74 C360,22 720,116 1080,64 C1260,38 1370,62 1440,70 L1440,120 L0,120 Z"
+        fill="#F5F8FF"
+      />
+      <!-- Signature Cobalt-Gold Crest Ribbon -->
+      <path
+        d="M0,74 C360,22 720,116 1080,64 C1260,38 1370,62 1440,70"
+        fill="none"
+        stroke="url(#waveFooterGold)"
+        stroke-width="3"
+      />
+    </svg>
+  </div>
 
+  <!-- 6. CLEAN FOOTER (CRISP WHITE & SOFT BLUE) -->
+  <footer class="relative z-10 bg-[#F5F8FF] reveal-section">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#DBEAFE]">
         <!-- Brand & Store Summary -->
@@ -918,7 +1076,6 @@
         name: String(raw?.name ?? 'Expert Advisor'),
         price: Number(raw?.price ?? 0),
         category: String(raw?.category ?? 'Trade Utility'),
-        badge: String(raw?.badge ?? 'MT4 / MT5'),
         image: String(raw?.image ?? ''),
         shopeeUrl: String(raw?.shopeeUrl ?? STORE_CONFIG.shopeeStoreUrl),
       };
@@ -1118,7 +1275,6 @@
     /**
      * =========================================================================
      * 4. UPGRADED NEURAL NETWORK CORE: 3 SOURCE HUBS -> 60 HAIR-THIN FIBERS
-     *    (HELAI & CAHAYA SAJA TANPA TITIK-TITIK BERGERAK)
      * =========================================================================
      */
     function initNeuralNetworkCanvas() {
@@ -1127,7 +1283,6 @@
       const latencyEl = document.getElementById('nn-metric-latency');
       const confidenceEl = document.getElementById('nn-metric-confidence');
       const velocityEl = document.getElementById('nn-metric-velocity');
-      const signalEl = document.getElementById('nn-dominant-signal');
 
       if (!canvas || !container) return;
       const ctx = canvas.getContext('2d');
@@ -1227,7 +1382,7 @@
           bitOffset: idx * 3.7,
         }));
 
-        // 2. Build 30 Right Anchor Coordinates (tanpa rendering dot)
+        // 2. Build 30 Right Anchor Coordinates
         terminalNodes = [];
         for (let i = 0; i < TERMINAL_NODE_COUNT; i++) {
           const ratio = TERMINAL_NODE_COUNT > 1 ? i / (TERMINAL_NODE_COUNT - 1) : 0.5;
@@ -1315,7 +1470,7 @@
           }
         }
 
-        // Seed initial light streaks across the 60 filaments (cahaya murni tanpa titik dot)
+        // Seed initial light streaks across the 60 filaments
         if (lightWaves.length === 0 && filaments.length > 0) {
           for (let i = 0; i < 34; i++) {
             const randomFilament = filaments[i % filaments.length];
@@ -1422,13 +1577,10 @@
             if (latencyEl) latencyEl.textContent = `${latency} ms`;
             if (confidenceEl) confidenceEl.textContent = `${conf}%`;
             if (velocityEl) velocityEl.textContent = `${velocity} /s`;
-            if (signalEl) {
-              signalEl.textContent = `SIGNAL: BUY (${conf}%)`;
-            }
           }
         }
 
-        // 1. Draw 60 Hair-Thin Cubic Bezier Filaments with Silky Harmonic Motion
+        // 1. Draw 60 Hair-Thin Cubic Bezier Filaments
         for (let i = 0; i < filaments.length; i++) {
           const fil = filaments[i];
           fil.highlight *= 0.93;
@@ -1463,7 +1615,7 @@
           ctx.stroke();
         }
 
-        // 2. Draw Moving Luminous Light Streaks Along the 60 Filaments (Helai & Cahaya saja, tanpa dot)
+        // 2. Draw Moving Luminous Light Streaks Along the 60 Filaments
         if (!isStatic) {
           ctx.save();
           ctx.lineCap = 'round';
@@ -1509,7 +1661,6 @@
             streakGrad.addColorStop(0.65, fil.hub.style.sparkMid);
             streakGrad.addColorStop(1, fil.hub.style.sparkHead);
 
-            // Outer soft light aura along the filament segment
             ctx.beginPath();
             ctx.moveTo(tailPt.x, tailPt.y);
             ctx.quadraticCurveTo(midPt.x, midPt.y, headPt.x, headPt.y);
@@ -1518,7 +1669,6 @@
             ctx.strokeStyle = streakGrad;
             ctx.stroke();
 
-            // Inner sharp light beam along the filament segment
             ctx.beginPath();
             ctx.moveTo(tailPt.x, tailPt.y);
             ctx.quadraticCurveTo(midPt.x, midPt.y, headPt.x, headPt.y);
@@ -1567,7 +1717,6 @@
             ctx.globalAlpha = 1;
           }
 
-          // Diffuse ambient light glow at focal junction (tanpa dot solid)
           const hubRadius = 15 + hub.energy * 6;
           const hubHalo = ctx.createRadialGradient(hub.x, hub.y, 0.5, hub.x, hub.y, hubRadius);
           hubHalo.addColorStop(0, hub.style.activeRgba);
@@ -1782,8 +1931,7 @@
         const matchesQuery =
           !query ||
           item.name.toLowerCase().includes(query) ||
-          item.category.toLowerCase().includes(query) ||
-          item.badge.toLowerCase().includes(query);
+          item.category.toLowerCase().includes(query);
         return matchesCategory && matchesQuery;
       });
 
@@ -1812,7 +1960,7 @@
           aria-label="Lihat produk ${product.name} di Shopee YanaMiku"
           class="js-product-link product-card glass-card rounded-2xl overflow-hidden flex flex-col h-full active:scale-[0.985] focus:outline-none focus:ring-2 focus:ring-[#1736F5]"
         >
-          <!-- 1:1 Square Product Image Frame -->
+          <!-- 1:1 Square Product Image Frame (Tanpa Badge Pojok-Kiri-Atas) -->
           <div class="relative w-full aspect-square bg-[#EDF2FF] overflow-hidden border-b border-[#DBEAFE]">
             <img
               src="${product.image}"
@@ -1823,12 +1971,7 @@
             />
 
             <!-- Subtle Royal Blue Gradient Vignette -->
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0B1D6E]/25 via-transparent to-transparent pointer-events-none"></div>
-
-            <!-- Top-Left Featured Badge -->
-            <span class="js-product-badge absolute top-2 left-2 sm:top-3 sm:left-3 max-w-[65%] truncate px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md bg-[#FFC709] border border-[#E5B000] text-[10px] sm:text-[11px] font-mono font-extrabold text-[#0B1D6E]">
-              ${product.badge}
-            </span>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0B1D6E]/20 via-transparent to-transparent pointer-events-none"></div>
 
             <!-- Top-Right Category Tag -->
             <span class="js-product-cat-desktop hidden sm:inline-block absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#FFFFFF]/95 backdrop-blur-md border border-[#DBEAFE] text-[10px] font-bold text-[#1736F5]">
@@ -1902,11 +2045,6 @@
         if (imgEl.alt !== nextAlt) {
           imgEl.alt = nextAlt;
         }
-      }
-
-      const badgeEl = articleEl.querySelector('.js-product-badge');
-      if (badgeEl && badgeEl.textContent.trim() !== product.badge) {
-        badgeEl.textContent = product.badge;
       }
 
       const catDesktopEl = articleEl.querySelector('.js-product-cat-desktop');
