@@ -407,7 +407,7 @@
           <div class="lg:col-span-6 space-y-6">
             <div class="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EDF2FF] border border-[#DBEAFE] text-[#0B1D6E] text-xs font-mono font-bold tracking-wider">
               <span class="w-2.5 h-2.5 rounded-full bg-[#FFC709] ring-2 ring-[#1736F5]/25 animate-pulse"></span>
-              <span>ALGORITHMIC TRADING SUITE • MT4 / MT5</span>
+              <span>EXPERT ADVISOR • MT4 / MT5</span>
             </div>
 
             <h1
@@ -509,7 +509,7 @@
 
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#FFC709] border border-[#E5B000] text-[#0B1D6E] text-[11px] font-mono font-extrabold">
                   <span class="w-1.5 h-1.5 rounded-full bg-[#1736F5] animate-pulse"></span>
-                  60 FIBERS • ACTIVE
+                  RUNNING
                 </span>
               </div>
 
@@ -525,11 +525,7 @@
                 </div>
 
                 <!-- Interactive Footer Signal Bar -->
-                <div class="px-3.5 py-2 border-t border-[#DBEAFE] bg-[#FFFFFF]/95 backdrop-blur-sm flex items-center justify-between text-[10px] font-mono">
-                  <span class="text-[#3B5599] font-bold tracking-wider uppercase flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-[#1736F5]"></span>
-                    <span>3 HUBS → 60 OPTICAL FILAMENTS</span>
-                  </span>
+                <div class="px-3.5 py-2 border-t border-[#DBEAFE] bg-[#FFFFFF]/95 backdrop-blur-sm flex items-center justify-end text-[10px] font-mono">
                   <span id="nn-dominant-signal" class="text-[#0B1D6E] bg-[#FFC709] px-2 py-0.5 rounded font-extrabold">
                     SIGNAL: BUY (98.4%)
                   </span>
@@ -539,9 +535,9 @@
               <!-- Live Telemetry Metrics Bar -->
               <div class="grid grid-cols-3 gap-2.5 text-center">
                 <div class="rounded-xl bg-[#F5F8FF] border border-[#DBEAFE] p-2.5">
-                  <p class="text-[10px] font-mono text-[#3B5599] font-semibold uppercase">Synaptic Fibers</p>
-                  <p id="nn-metric-fibers" class="text-xs sm:text-sm font-mono font-extrabold text-[#1736F5] mt-0.5">
-                    60
+                  <p class="text-[10px] font-mono text-[#3B5599] font-semibold uppercase">Exec Latency</p>
+                  <p id="nn-metric-latency" class="text-xs sm:text-sm font-mono font-extrabold text-[#1736F5] mt-0.5">
+                    1.2 ms
                   </p>
                 </div>
                 <div class="rounded-xl bg-[#FFFBEB] border border-[#FFC709] p-2.5">
@@ -551,9 +547,9 @@
                   </p>
                 </div>
                 <div class="rounded-xl bg-[#F5F8FF] border border-[#DBEAFE] p-2.5">
-                  <p class="text-[10px] font-mono text-[#3B5599] font-semibold uppercase">Active Pulses</p>
-                  <p id="nn-metric-pulses" class="text-xs sm:text-sm font-mono font-extrabold text-[#0284C7] mt-0.5">
-                    32
+                  <p class="text-[10px] font-mono text-[#3B5599] font-semibold uppercase">Tick Velocity</p>
+                  <p id="nn-metric-velocity" class="text-xs sm:text-sm font-mono font-extrabold text-[#0284C7] mt-0.5">
+                    48 /s
                   </p>
                 </div>
               </div>
@@ -923,7 +919,6 @@
         price: Number(raw?.price ?? 0),
         category: String(raw?.category ?? 'Trade Utility'),
         badge: String(raw?.badge ?? 'MT4 / MT5'),
-        description: String(raw?.description ?? ''),
         image: String(raw?.image ?? ''),
         shopeeUrl: String(raw?.shopeeUrl ?? STORE_CONFIG.shopeeStoreUrl),
       };
@@ -969,7 +964,6 @@
         const normalizedList = rawList.map((item, idx) => normalizeProductItem(item, idx));
         const nextSnapshot = JSON.stringify(normalizedList);
 
-        // Jika data.json tidak berubah, lewati render sepenuhnya agar 0% berkedip
         if (nextSnapshot === lastProductsSnapshot) {
           return;
         }
@@ -1124,21 +1118,21 @@
     /**
      * =========================================================================
      * 4. UPGRADED NEURAL NETWORK CORE: 3 SOURCE HUBS -> 60 HAIR-THIN FIBERS
+     *    (HELAI & CAHAYA SAJA TANPA TITIK-TITIK BERGERAK)
      * =========================================================================
      */
     function initNeuralNetworkCanvas() {
       const canvas = document.getElementById('neural-network-canvas');
       const container = document.getElementById('nn-canvas-container');
-      const fibersEl = document.getElementById('nn-metric-fibers');
+      const latencyEl = document.getElementById('nn-metric-latency');
       const confidenceEl = document.getElementById('nn-metric-confidence');
-      const pulsesEl = document.getElementById('nn-metric-pulses');
+      const velocityEl = document.getElementById('nn-metric-velocity');
       const signalEl = document.getElementById('nn-dominant-signal');
 
       if (!canvas || !container) return;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      // 3 Source Hubs: Electric Cobalt Blue, Azure Sky Blue, Vibrant Golden Yellow
       const SOURCE_STYLES = [
         {
           yRatio: 0.26,
@@ -1146,10 +1140,9 @@
           strokeRgba: 'rgba(23, 54, 245, 0.28)',
           activeRgba: 'rgba(23, 54, 245, 0.85)',
           coreColor: '#1736F5',
-          haloRgba: 'rgba(23, 54, 245, 0.35)',
           sparkTail: 'rgba(23, 54, 245, 0)',
-          sparkMid: 'rgba(59, 130, 246, 0.88)',
-          sparkHead: '#FFFFFF',
+          sparkMid: 'rgba(59, 130, 246, 0.92)',
+          sparkHead: 'rgba(147, 197, 253, 0.95)',
         },
         {
           yRatio: 0.50,
@@ -1157,10 +1150,9 @@
           strokeRgba: 'rgba(2, 132, 199, 0.28)',
           activeRgba: 'rgba(14, 165, 233, 0.85)',
           coreColor: '#0284C7',
-          haloRgba: 'rgba(14, 165, 233, 0.35)',
           sparkTail: 'rgba(2, 132, 199, 0)',
-          sparkMid: 'rgba(14, 165, 233, 0.88)',
-          sparkHead: '#FFFFFF',
+          sparkMid: 'rgba(14, 165, 233, 0.92)',
+          sparkHead: 'rgba(125, 211, 252, 0.95)',
         },
         {
           yRatio: 0.74,
@@ -1168,15 +1160,14 @@
           strokeRgba: 'rgba(245, 158, 11, 0.34)',
           activeRgba: 'rgba(255, 199, 9, 0.92)',
           coreColor: '#F59E0B',
-          haloRgba: 'rgba(255, 199, 9, 0.45)',
           sparkTail: 'rgba(245, 158, 11, 0)',
-          sparkMid: 'rgba(255, 199, 9, 0.92)',
-          sparkHead: '#FFFFFF',
+          sparkMid: 'rgba(255, 199, 9, 0.94)',
+          sparkHead: 'rgba(253, 224, 71, 0.96)',
         },
       ];
 
-      const FILAMENTS_PER_SOURCE = 20; // 3 x 20 = 60 hair-thin filaments
-      const TERMINAL_NODE_COUNT = 30;  // 30 right-edge glowing nodes
+      const FILAMENTS_PER_SOURCE = 20;
+      const TERMINAL_NODE_COUNT = 30;
 
       let width = 0;
       let height = 0;
@@ -1185,7 +1176,7 @@
       let hubs = [];
       let terminalNodes = [];
       let filaments = [];
-      let pulses = [];
+      let lightWaves = [];
       let matrixCells = [];
       let matrixCols = 0;
       let matrixRows = 16;
@@ -1195,7 +1186,6 @@
       let lastMatrixFlip = 0;
       let lastAutoSpawn = 0;
 
-      // Helper: Evaluate Cubic Bezier point at t in [0..1]
       function evalCubicBezier(p0, p1, p2, p3, t) {
         const u = 1 - t;
         const tt = t * t;
@@ -1237,7 +1227,7 @@
           bitOffset: idx * 3.7,
         }));
 
-        // 2. Build 30 Right Terminal Nodes
+        // 2. Build 30 Right Anchor Coordinates (tanpa rendering dot)
         terminalNodes = [];
         for (let i = 0; i < TERMINAL_NODE_COUNT; i++) {
           const ratio = TERMINAL_NODE_COUNT > 1 ? i / (TERMINAL_NODE_COUNT - 1) : 0.5;
@@ -1325,31 +1315,31 @@
           }
         }
 
-        // Seed initial moving light pulses across the 60 filaments
-        if (pulses.length === 0 && filaments.length > 0) {
+        // Seed initial light streaks across the 60 filaments (cahaya murni tanpa titik dot)
+        if (lightWaves.length === 0 && filaments.length > 0) {
           for (let i = 0; i < 34; i++) {
             const randomFilament = filaments[i % filaments.length];
-            pulses.push({
+            lightWaves.push({
               filament: randomFilament,
               t: Math.random(),
               speed: 0.0055 + Math.random() * 0.0065,
-              tailLen: 0.14 + Math.random() * 0.1,
+              tailLen: 0.22 + Math.random() * 0.14,
             });
           }
         }
       }
 
-      function spawnPulseOnFilament(filament, speedBoost = 1) {
+      function spawnLightWaveOnFilament(filament, speedBoost = 1) {
         if (!filament) return;
-        if (pulses.length > 68) {
-          pulses.shift();
+        if (lightWaves.length > 68) {
+          lightWaves.shift();
         }
         filament.hub.energy = 1;
-        pulses.push({
+        lightWaves.push({
           filament,
           t: 0,
           speed: (0.006 + Math.random() * 0.0055) * speedBoost,
-          tailLen: 0.16 + Math.random() * 0.08,
+          tailLen: 0.24 + Math.random() * 0.12,
         });
       }
 
@@ -1364,7 +1354,7 @@
           if (dMid < 44 || dHub < 38) {
             fil.highlight = 1;
             if (stimulated < 4 && Math.random() < 0.35) {
-              spawnPulseOnFilament(fil, 1.35);
+              spawnLightWaveOnFilament(fil, 1.35);
               stimulated++;
             }
           }
@@ -1407,10 +1397,10 @@
         const timeSec = now * 0.001;
 
         if (!isStatic) {
-          if (now - lastAutoSpawn > 140 && pulses.length < 42) {
+          if (now - lastAutoSpawn > 140 && lightWaves.length < 42) {
             lastAutoSpawn = now;
             const chosen = filaments[Math.floor(Math.random() * filaments.length)];
-            spawnPulseOnFilament(chosen, 1);
+            spawnLightWaveOnFilament(chosen, 1);
           }
 
           if (now - lastMatrixFlip > 180) {
@@ -1423,12 +1413,15 @@
             }
           }
 
-          if (now - lastTelemetryUpdate > 1500) {
+          if (now - lastTelemetryUpdate > 1400) {
             lastTelemetryUpdate = now;
+            const latency = (0.8 + Math.random() * 1.1).toFixed(1);
             const conf = (97.2 + Math.random() * 2.1).toFixed(1);
-            if (fibersEl) fibersEl.textContent = String(filaments.length);
+            const velocity = Math.floor(38 + Math.random() * 26);
+
+            if (latencyEl) latencyEl.textContent = `${latency} ms`;
             if (confidenceEl) confidenceEl.textContent = `${conf}%`;
-            if (pulsesEl) pulsesEl.textContent = String(pulses.length);
+            if (velocityEl) velocityEl.textContent = `${velocity} /s`;
             if (signalEl) {
               signalEl.textContent = `SIGNAL: BUY (${conf}%)`;
             }
@@ -1470,10 +1463,13 @@
           ctx.stroke();
         }
 
-        // 2. Draw Moving Luminous Pulses Along the 60 Filaments
+        // 2. Draw Moving Luminous Light Streaks Along the 60 Filaments (Helai & Cahaya saja, tanpa dot)
         if (!isStatic) {
-          for (let i = pulses.length - 1; i >= 0; i--) {
-            const p = pulses[i];
+          ctx.save();
+          ctx.lineCap = 'round';
+
+          for (let i = lightWaves.length - 1; i >= 0; i--) {
+            const p = lightWaves[i];
             p.t += p.speed;
 
             if (p.t >= 1) {
@@ -1498,6 +1494,8 @@
 
             const fil = p.filament;
             const headPt = evalCubicBezier(fil.p0, fil.liveP1, fil.liveP2, fil.p3, p.t);
+            const midT = Math.max(0, p.t - p.tailLen * 0.45);
+            const midPt = evalCubicBezier(fil.p0, fil.liveP1, fil.liveP2, fil.p3, midT);
             const tailT = Math.max(0, p.t - p.tailLen);
             const tailPt = evalCubicBezier(fil.p0, fil.liveP1, fil.liveP2, fil.p3, tailT);
 
@@ -1508,41 +1506,32 @@
               headPt.y
             );
             streakGrad.addColorStop(0, fil.hub.style.sparkTail);
-            streakGrad.addColorStop(0.75, fil.hub.style.sparkMid);
+            streakGrad.addColorStop(0.65, fil.hub.style.sparkMid);
             streakGrad.addColorStop(1, fil.hub.style.sparkHead);
 
+            // Outer soft light aura along the filament segment
             ctx.beginPath();
             ctx.moveTo(tailPt.x, tailPt.y);
-            ctx.lineTo(headPt.x, headPt.y);
-            ctx.lineWidth = 1.65;
+            ctx.quadraticCurveTo(midPt.x, midPt.y, headPt.x, headPt.y);
+            ctx.lineWidth = 3.2;
+            ctx.globalAlpha = 0.28;
             ctx.strokeStyle = streakGrad;
             ctx.stroke();
 
-            const halo = ctx.createRadialGradient(
-              headPt.x,
-              headPt.y,
-              0.5,
-              headPt.x,
-              headPt.y,
-              7.5
-            );
-            halo.addColorStop(0, fil.hub.style.sparkHead);
-            halo.addColorStop(0.45, fil.hub.style.sparkMid);
-            halo.addColorStop(1, fil.hub.style.sparkTail);
-
+            // Inner sharp light beam along the filament segment
             ctx.beginPath();
-            ctx.arc(headPt.x, headPt.y, 7.5, 0, Math.PI * 2);
-            ctx.fillStyle = halo;
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.arc(headPt.x, headPt.y, 1.5, 0, Math.PI * 2);
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fill();
+            ctx.moveTo(tailPt.x, tailPt.y);
+            ctx.quadraticCurveTo(midPt.x, midPt.y, headPt.x, headPt.y);
+            ctx.lineWidth = 1.45;
+            ctx.globalAlpha = 0.95;
+            ctx.strokeStyle = streakGrad;
+            ctx.stroke();
           }
+
+          ctx.restore();
         }
 
-        // 3. Draw 3 Left Input Stems, Flowing Binary Bitstreams & Focal Hubs
+        // 3. Draw 3 Left Input Stems, Flowing Binary Bitstreams & Soft Radiant Glow
         hubs.forEach((hub) => {
           hub.energy = Math.max(0.35, hub.energy * 0.94);
 
@@ -1578,50 +1567,20 @@
             ctx.globalAlpha = 1;
           }
 
-          const hubRadius = 14 + hub.energy * 6;
-          const hubHalo = ctx.createRadialGradient(hub.x, hub.y, 1, hub.x, hub.y, hubRadius);
-          hubHalo.addColorStop(0, '#FFFFFF');
-          hubHalo.addColorStop(0.35, hub.style.coreColor);
+          // Diffuse ambient light glow at focal junction (tanpa dot solid)
+          const hubRadius = 15 + hub.energy * 6;
+          const hubHalo = ctx.createRadialGradient(hub.x, hub.y, 0.5, hub.x, hub.y, hubRadius);
+          hubHalo.addColorStop(0, hub.style.activeRgba);
+          hubHalo.addColorStop(0.5, hub.style.strokeRgba);
           hubHalo.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
           ctx.beginPath();
           ctx.arc(hub.x, hub.y, hubRadius, 0, Math.PI * 2);
           ctx.fillStyle = hubHalo;
           ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(hub.x, hub.y, 3.2, 0, Math.PI * 2);
-          ctx.fillStyle = '#FFFFFF';
-          ctx.fill();
-          ctx.lineWidth = 1.6;
-          ctx.strokeStyle = hub.style.coreColor;
-          ctx.stroke();
         });
 
-        // 4. Draw 30 Right-Edge Glowing Terminal Dots
-        for (let i = 0; i < terminalNodes.length; i++) {
-          const term = terminalNodes[i];
-          term.glow *= 0.91;
-
-          if (term.glow > 0.08) {
-            const tHalo = ctx.createRadialGradient(term.x, term.y, 0.5, term.x, term.y, 7);
-            tHalo.addColorStop(0, '#FFFFFF');
-            tHalo.addColorStop(0.45, term.color);
-            tHalo.addColorStop(1, 'rgba(255, 255, 255, 0)');
-
-            ctx.beginPath();
-            ctx.arc(term.x, term.y, 7, 0, Math.PI * 2);
-            ctx.fillStyle = tHalo;
-            ctx.fill();
-          }
-
-          ctx.beginPath();
-          ctx.arc(term.x, term.y, 1.8 + term.glow * 1.1, 0, Math.PI * 2);
-          ctx.fillStyle = term.glow > 0.35 ? '#FFC709' : term.color;
-          ctx.fill();
-        }
-
-        // 5. Draw Right-Side Binary Matrix Columns (`0` and `1`)
+        // 4. Draw Right-Side Binary Matrix Columns (`0` and `1`)
         ctx.font = '700 8.5px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -1823,7 +1782,6 @@
         const matchesQuery =
           !query ||
           item.name.toLowerCase().includes(query) ||
-          item.description.toLowerCase().includes(query) ||
           item.category.toLowerCase().includes(query) ||
           item.badge.toLowerCase().includes(query);
         return matchesCategory && matchesQuery;
@@ -1878,23 +1836,18 @@
             </span>
           </div>
 
-          <!-- Card Details -->
+          <!-- Card Details (Judul Produk & Harga) -->
           <div class="p-3 sm:p-4 flex flex-col flex-grow justify-between gap-3 bg-[#FFFFFF]">
-            <div class="space-y-1.5">
+            <div class="space-y-1">
               <!-- Category Tag on Mobile -->
               <p class="js-product-cat-mobile sm:hidden text-[10px] font-mono font-bold text-[#1736F5] uppercase tracking-wider truncate">
                 ${product.category}
               </p>
 
               <!-- Product Title -->
-              <h3 class="js-product-name font-display font-bold text-sm sm:text-base lg:text-[17px] text-[#0B1D6E] group-hover:text-[#1736F5] transition-colors line-clamp-1">
+              <h3 class="js-product-name font-display font-bold text-sm sm:text-base lg:text-[17px] text-[#0B1D6E] group-hover:text-[#1736F5] transition-colors line-clamp-2">
                 ${product.name}
               </h3>
-
-              <!-- 2-Line Description -->
-              <p class="js-product-desc text-xs sm:text-[13px] text-[#3B5599] leading-relaxed line-clamp-2">
-                ${product.description}
-              </p>
             </div>
 
             <!-- Rupiah Price & Lihat Produk CTA -->
@@ -1971,11 +1924,6 @@
         nameEl.textContent = product.name;
       }
 
-      const descEl = articleEl.querySelector('.js-product-desc');
-      if (descEl && descEl.textContent.trim() !== product.description) {
-        descEl.textContent = product.description;
-      }
-
       const priceEl = articleEl.querySelector('.js-product-price');
       const formattedPrice = formatRupiah(product.price);
       if (priceEl && priceEl.textContent.trim() !== formattedPrice) {
@@ -2013,7 +1961,6 @@
       emptyEl.classList.add('hidden');
       gridEl.classList.remove('hidden');
 
-      // Map existing DOM cards by product ID to update in-place without flickering
       const existingCardsMap = new Map();
       gridEl.querySelectorAll('.product-card-item').forEach((cardEl) => {
         const id = cardEl.dataset.productId;
@@ -2042,7 +1989,6 @@
           patchProductCardElement(cardEl, product);
         }
 
-        // Reorder/append in-place without destroying existing DOM nodes or reloading images
         gridEl.appendChild(cardEl);
 
         if (!isBackgroundPoll || isNewCard) {
