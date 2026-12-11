@@ -306,27 +306,6 @@
         0 8px 20px -6px rgba(23, 54, 245, 0.12);
     }
 
-    /* iOS Modal PopUp Card & Backdrop */
-    .ios-modal-backdrop {
-      background: rgba(11, 29, 110, 0.28);
-      backdrop-filter: blur(14px) saturate(160%);
-      -webkit-backdrop-filter: blur(14px) saturate(160%);
-      transition: opacity 0.28s ease;
-    }
-
-    .ios-modal-card {
-      border-radius: 34px;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(32px) saturate(210%);
-      -webkit-backdrop-filter: blur(32px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 1);
-      box-shadow:
-        inset 0 1px 0 0 rgba(255, 255, 255, 1),
-        0 0 0 1px rgba(219, 234, 254, 0.95),
-        0 32px 72px -14px rgba(11, 29, 110, 0.28),
-        0 12px 28px -8px rgba(23, 54, 245, 0.14);
-    }
-
     /* =========================================================================
        IPHONE / iOS INSPIRED PRODUCT CARD UI/UX (CONCENTRIC RADII & FROSTED GLASS)
        ========================================================================= */
@@ -1370,120 +1349,7 @@
     </div>
   </footer>
 
-  <!-- =========================================================================
-       7. IPHONE / iOS PRODUCT QUICK-VIEW POPUP CARD (SHEET / MODAL)
-       ========================================================================= -->
-  <div
-    id="ios-product-modal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="ios-modal-title"
-    class="hidden fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-3 sm:p-6"
-  >
-    <!-- Frosted Blur Backdrop -->
-    <div id="ios-modal-backdrop" class="ios-modal-backdrop fixed inset-0 opacity-0" aria-hidden="true"></div>
-
-    <!-- iPhone PopUp Card Container -->
-    <div
-      id="ios-modal-card"
-      class="ios-modal-card relative z-10 w-full max-w-[440px] overflow-hidden opacity-0 translate-y-6 scale-95"
-    >
-      <!-- iOS Top Grabber Handle (Mobile Sheet Affordance) & Close Circle Button -->
-      <div class="pt-2.5 px-4 pb-1 flex items-center justify-between">
-        <span class="w-8" aria-hidden="true"></span>
-        <span class="w-10 h-1.5 rounded-full bg-[#0B1D6E]/15 sm:hidden" aria-hidden="true"></span>
-        <button
-          id="ios-modal-close-btn"
-          type="button"
-          aria-label="Tutup PopUp detail produk"
-          class="w-8 h-8 rounded-full bg-[#F5F8FF] hover:bg-[#EDF2FF] border border-[#DBEAFE] text-[#0B1D6E] flex items-center justify-center active:scale-90 transition-all cursor-pointer"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Concentric iOS Image Showcase -->
-      <div class="px-4 pt-1">
-        <div class="rounded-[22px] relative w-full aspect-[16/11] bg-[#F5F8FF] overflow-hidden ring-1 ring-[#0B1D6E]/[0.06]">
-          <img
-            id="ios-modal-img"
-            src=""
-            alt=""
-            class="w-full h-full object-cover object-center"
-          />
-        </div>
-      </div>
-
-      <!-- iOS PopUp Card Body -->
-      <div class="p-5 sm:p-6 space-y-4">
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span
-              id="ios-modal-category"
-              class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF2FF] border border-[#DBEAFE] text-[11px] font-bold text-[#1736F5]"
-            >
-              AI Trading
-            </span>
-            <span class="text-[11px] font-mono font-semibold text-[#3B5599]">
-              MT4 / MT5 READY
-            </span>
-          </div>
-
-          <h3 id="ios-modal-title" class="font-display font-extrabold text-xl text-[#0B1D6E] leading-snug pt-0.5">
-            Expert Advisor
-          </h3>
-        </div>
-
-        <!-- iOS Grouped Inset Spec List -->
-        <div class="rounded-[20px] bg-[#F5F8FF] border border-[#DBEAFE]/85 divide-y divide-[#DBEAFE]/75 text-xs">
-          <div class="px-4 py-2.5 flex items-center justify-between">
-            <span class="text-[#3B5599] font-medium">Harga Lisensi</span>
-            <span id="ios-modal-price" class="font-mono font-extrabold text-base text-[#0B1D6E]">
-              Rp 0
-            </span>
-          </div>
-          <div class="px-4 py-2.5 flex items-center justify-between">
-            <span class="text-[#3B5599] font-medium">Kompatibilitas</span>
-            <span class="font-semibold text-[#0B1D6E]">MetaTrader 4 & 5 • VPS 24/7</span>
-          </div>
-          <div class="px-4 py-2.5 flex items-center justify-between">
-            <span class="text-[#3B5599] font-medium">Paket Termasuk</span>
-            <span class="font-semibold text-[#0B1D6E]">File EA, Preset & Panduan</span>
-          </div>
-        </div>
-
-        <!-- iOS Pill Action Buttons -->
-        <div class="pt-1 flex items-center gap-2.5">
-          <button
-            id="ios-modal-cancel-btn"
-            type="button"
-            class="ios-btn-glass min-h-[46px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-[#3B5599] cursor-pointer"
-          >
-            Tutup
-          </button>
-          <a
-            id="ios-modal-shopee-link"
-            href="https://shopee.co.id/yanamiku"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="ios-btn-gold flex-1 min-h-[46px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#0B1D6E] flex items-center justify-center gap-2"
-          >
-            <svg class="w-4 h-4 text-[#0B1D6E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-              <path d="M3 6h18"></path>
-              <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
-            <span>Beli di Shopee</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- APPLICATION SCRIPT (ES MODULE: STORE_CONFIG + DEFAULT PRODUCTS + DATA.JSON POLL + MOTION + LENIS + NEURAL NETWORK + iOS POPUP CARD) -->
+  <!-- APPLICATION SCRIPT (ES MODULE: STORE_CONFIG + DEFAULT PRODUCTS + DATA.JSON POLL + MOTION + LENIS + NEURAL NETWORK) -->
   <script type="module">
     /**
      * =========================================================================
@@ -1686,7 +1552,7 @@
 
     /**
      * =========================================================================
-     * 3. IPHONE DYNAMIC ISLAND FLOATING HEADER ON SCROLL (> 90px)
+     * 3. POPUP HEADER ON SCROLL (> 90px) WITH ZERO LAYOUT SHIFT SPACER
      * =========================================================================
      */
     function initPopupHeaderOnScroll() {
@@ -2318,7 +2184,7 @@
 
     /**
      * =========================================================================
-     * 6. STATE, FORMATTER, FALLBACK SVG & iOS PRODUCT POPUP CARD CONTROLLER
+     * 6. STATE, FORMATTER & FALLBACK SVG GENERATOR
      * =========================================================================
      */
     const catalogState = {
@@ -2371,96 +2237,6 @@
       `.trim();
 
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    /* iOS Quick-View PopUp Card Controller */
-    let activeModalProductId = null;
-
-    window.openIosProductPopUp = function (event, productId) {
-      if (event) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-
-      const product = productsData.find((p) => p.id === productId);
-      const modalEl = document.getElementById('ios-product-modal');
-      const backdropEl = document.getElementById('ios-modal-backdrop');
-      const cardEl = document.getElementById('ios-modal-card');
-      const imgEl = document.getElementById('ios-modal-img');
-      const catEl = document.getElementById('ios-modal-category');
-      const titleEl = document.getElementById('ios-modal-title');
-      const priceEl = document.getElementById('ios-modal-price');
-      const shopeeEl = document.getElementById('ios-modal-shopee-link');
-
-      if (!product || !modalEl || !backdropEl || !cardEl) return;
-
-      activeModalProductId = product.id;
-      if (imgEl) {
-        imgEl.src = product.image ? product.image : buildFallbackSvgDataUri(product);
-        imgEl.alt = `${product.name} - ${product.category}`;
-      }
-      if (catEl) catEl.textContent = product.category;
-      if (titleEl) titleEl.textContent = product.name;
-      if (priceEl) priceEl.textContent = formatRupiah(product.price);
-      if (shopeeEl) shopeeEl.href = product.shopeeUrl;
-
-      modalEl.classList.remove('hidden');
-      if (lenisInstance) lenisInstance.stop();
-
-      if (motionApi && !prefersReducedMotion) {
-        motionApi.animate(backdropEl, { opacity: [0, 1] }, { duration: 0.24 });
-        motionApi.animate(
-          cardEl,
-          { opacity: [0, 1], y: [28, 0], scale: [0.94, 1] },
-          { duration: 0.34, easing: [0.22, 1, 0.36, 1] }
-        );
-      } else {
-        backdropEl.style.opacity = '1';
-        cardEl.style.opacity = '1';
-        cardEl.style.transform = 'translateY(0) scale(1)';
-      }
-    };
-
-    function closeIosProductPopUp() {
-      const modalEl = document.getElementById('ios-product-modal');
-      const backdropEl = document.getElementById('ios-modal-backdrop');
-      const cardEl = document.getElementById('ios-modal-card');
-      if (!modalEl || modalEl.classList.contains('hidden')) return;
-
-      activeModalProductId = null;
-
-      if (motionApi && !prefersReducedMotion && backdropEl && cardEl) {
-        motionApi.animate(backdropEl, { opacity: [1, 0] }, { duration: 0.2 });
-        motionApi
-          .animate(
-            cardEl,
-            { opacity: [1, 0], y: [0, 20], scale: [1, 0.95] },
-            { duration: 0.22, easing: [0.22, 1, 0.36, 1] }
-          )
-          .finished.then(() => {
-            modalEl.classList.add('hidden');
-            if (lenisInstance) lenisInstance.start();
-          });
-      } else {
-        modalEl.classList.add('hidden');
-        if (lenisInstance) lenisInstance.start();
-      }
-    }
-
-    function initIosProductModal() {
-      const backdropEl = document.getElementById('ios-modal-backdrop');
-      const closeBtn = document.getElementById('ios-modal-close-btn');
-      const cancelBtn = document.getElementById('ios-modal-cancel-btn');
-
-      if (backdropEl) backdropEl.addEventListener('click', closeIosProductPopUp);
-      if (closeBtn) closeBtn.addEventListener('click', closeIosProductPopUp);
-      if (cancelBtn) cancelBtn.addEventListener('click', closeIosProductPopUp);
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && activeModalProductId) {
-          closeIosProductPopUp();
-        }
-      });
     }
 
     window.handleProductImageLoad = function (imgEl) {
@@ -2605,7 +2381,7 @@
             </div>
           </div>
 
-          <!-- iOS Clean Card Body: Category Eyebrow, Title, Price + iOS Quick-PopUp Trigger & Pill Action -->
+          <!-- iOS Clean Card Body: Category Eyebrow, Title, Price & Pill Action -->
           <div class="px-3.5 pt-3 pb-3.5 sm:px-4 sm:pt-3.5 sm:pb-4 flex flex-col flex-grow justify-between gap-3">
             <div class="space-y-1">
               <!-- iOS Eyebrow Category Label -->
@@ -2619,25 +2395,12 @@
               </h3>
             </div>
 
-            <!-- Hairline Divider + Rupiah Price + iOS Quick-PopUp Info Button & iOS Pill CTA -->
+            <!-- Hairline Divider + Rupiah Price & iOS Pill CTA -->
             <div class="pt-2.5 border-t border-[#DBEAFE]/70 space-y-2.5">
               <div class="flex items-center justify-between gap-1.5">
                 <span class="js-product-price font-mono font-extrabold text-[14px] sm:text-[17px] tracking-[-0.02em] text-[#0B1D6E]">
                   ${formatRupiah(product.price)}
                 </span>
-
-                <button
-                  type="button"
-                  onclick="openIosProductPopUp(event, '${product.id}')"
-                  aria-label="Pratinjau cepat ${product.name}"
-                  title="Detail Cepat"
-                  class="js-quick-popup-btn w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EDF2FF]/90 hover:bg-[#1736F5] text-[#1736F5] hover:text-[#FFFFFF] border border-[#DBEAFE] flex items-center justify-center shrink-0 active:scale-90 transition-all cursor-pointer"
-                >
-                  <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                  </svg>
-                </button>
               </div>
 
               <span class="w-full min-h-[38px] sm:min-h-[42px] px-4 py-2 rounded-full bg-gradient-to-b from-[#FFD12E] to-[#FFC709] group-hover:from-[#FFC709] group-hover:to-[#E5B000] border border-[#E5B000]/80 text-xs sm:text-[13px] font-extrabold tracking-[-0.01em] text-[#0B1D6E] flex items-center justify-center gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_4px_12px_rgba(255,199,9,0.28)] group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_16px_rgba(255,199,9,0.38)] transition-all">
@@ -2674,11 +2437,6 @@
         if (linkEl.getAttribute('aria-label') !== nextAria) {
           linkEl.setAttribute('aria-label', nextAria);
         }
-      }
-
-      const quickBtn = articleEl.querySelector('.js-quick-popup-btn');
-      if (quickBtn) {
-        quickBtn.setAttribute('aria-label', `Pratinjau cepat ${product.name}`);
       }
 
       const imgEl = articleEl.querySelector('.js-product-img');
@@ -3015,7 +2773,6 @@
       if (heroTelegramLink) heroTelegramLink.href = STORE_CONFIG.telegramUrl;
 
       const sortDropdownCtrl = initCustomSortDropdown();
-      initIosProductModal();
 
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
