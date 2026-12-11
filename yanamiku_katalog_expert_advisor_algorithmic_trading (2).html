@@ -1,0 +1,3138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YanaMiku — Katalog Expert Advisor & Algorithmic Trading</title>
+  <meta name="description" content="Katalog resmi Expert Advisor (EA) trading otomatis dari YanaMiku untuk MetaTrader 4 & 5. Eksekusi presisi rendah latensi dengan arsitektur algoritma modern." />
+  <meta name="keywords" content="YanaMiku, Expert Advisor, EA Trading, Robot Trading, MetaTrader 4, MetaTrader 5, Algorithmic Trading, Shopee EA" />
+  <meta name="theme-color" content="#FFFFFF" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Space Grotesk"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"SF Mono"', '"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            pureWhite: '#FFFFFF',
+            iceWhite: '#F5F8FF',
+            tintBlue: '#EDF2FF',
+            cobaltBlue: '#1736F5',
+            deepRoyal: '#0B1D6E',
+            slateBlue: '#3B5599',
+            skyBorder: '#DBEAFE',
+            vibrantGold: '#FFC709',
+            hoverGold: '#E5B000',
+            softGold: '#FFFBEB',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lenis Smooth Scroll -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css" />
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <style>
+    /* =========================================================================
+       GLOBAL TAP HIGHLIGHT REMOVAL & OVERFLOW PROTECTION
+       ========================================================================= */
+    *,
+    *::before,
+    *::after {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      background-color: #FFFFFF;
+      color: #0B1D6E;
+      overflow-x: hidden;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a,
+    button,
+    input,
+    select,
+    canvas,
+    .product-card,
+    .category-pill,
+    .sort-option-btn {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    /* Subtle Geometric Blue Grid on Pure White */
+    .bg-cyber-grid {
+      background-image:
+        linear-gradient(to right, rgba(23, 54, 245, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 54, 245, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* =========================================================================
+       IPHONE / iOS DYNAMIC ISLAND & FROSTED GLASS HEADER
+       ========================================================================= */
+    .site-header {
+      position: relative;
+      z-index: 50;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border-bottom: 1px solid rgba(219, 234, 254, 0.85);
+      box-shadow: inset 0 -1px 0 0 rgba(255, 255, 255, 0.9);
+      transition: box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.32s ease;
+    }
+
+    @keyframes iosDynamicIslandDrop {
+      0% {
+        opacity: 0;
+        transform: translateY(-22px) scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .site-header.is-popup {
+      position: fixed;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      width: auto;
+      max-width: 1280px;
+      margin: 0 auto;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(28px) saturate(210%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 0 0 1px rgba(219, 234, 254, 0.95),
+        0 18px 40px -10px rgba(11, 29, 110, 0.14),
+        0 6px 16px -4px rgba(23, 54, 245, 0.08);
+      animation: iosDynamicIslandDrop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Saat menu mobile terbuka dalam mode floating popup, sesuaikan sudutnya agar menyatu mulus */
+    .site-header.is-popup.has-mobile-menu-open {
+      border-radius: 30px;
+    }
+
+    /* =========================================================================
+       IPHONE / iOS SQUIRCLE APP ICONS, BUTTONS, INPUTS & POPUP CARDS
+       ========================================================================= */
+    /* iOS App Icon Squircle dengan Top Specular Gloss */
+    .ios-app-icon {
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 0 rgba(11, 29, 110, 0.15),
+        0 8px 20px -4px rgba(23, 54, 245, 0.25);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .ios-app-icon-gold {
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.75),
+        inset 0 -1px 0 0 rgba(180, 120, 0, 0.18),
+        0 8px 20px -4px rgba(255, 199, 9, 0.34);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    /* iOS Tactile Pill Buttons (Primary Blue, Gold, & Frosted White) */
+    .ios-btn-primary {
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #2443FF 0%, #1736F5 100%);
+      border: 1px solid rgba(23, 54, 245, 0.9);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+        0 10px 24px -6px rgba(23, 54, 245, 0.34);
+      transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s ease,
+        background 0.26s ease;
+    }
+
+    .ios-btn-primary:hover {
+      background: linear-gradient(180deg, #1736F5 0%, #0B1D6E 100%);
+      transform: translateY(-1.5px);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+        0 14px 28px -6px rgba(23, 54, 245, 0.42);
+    }
+
+    .ios-btn-primary:active {
+      transform: scale(0.955);
+      transition-duration: 0.12s;
+    }
+
+    .ios-btn-gold {
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FFD12E 0%, #FFC709 100%);
+      border: 1px solid #E5B000;
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.65),
+        0 10px 24px -6px rgba(255, 199, 9, 0.36);
+      transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s ease,
+        background 0.26s ease;
+    }
+
+    .ios-btn-gold:hover {
+      background: linear-gradient(180deg, #FFC709 0%, #E5B000 100%);
+      transform: translateY(-1.5px);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
+        0 14px 28px -6px rgba(255, 199, 9, 0.46);
+    }
+
+    .ios-btn-gold:active {
+      transform: scale(0.955);
+      transition-duration: 0.12s;
+    }
+
+    .ios-btn-glass {
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(219, 234, 254, 0.95);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 6px 18px -4px rgba(11, 29, 110, 0.07);
+      transition:
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.24s ease,
+        background-color 0.24s ease,
+        box-shadow 0.26s ease;
+    }
+
+    .ios-btn-glass:hover {
+      background: rgba(237, 242, 255, 0.95);
+      border-color: rgba(23, 54, 245, 0.45);
+      transform: translateY(-1.5px);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 10px 22px -6px rgba(23, 54, 245, 0.14);
+    }
+
+    .ios-btn-glass:active {
+      transform: scale(0.955);
+      transition-duration: 0.12s;
+    }
+
+    /* iOS Frosted Glass Surface Panels (Toolbar, Pillar Cards, Empty State) */
+    .ios-glass-panel {
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 0 0 1px rgba(219, 234, 254, 0.92),
+        0 16px 36px -12px rgba(11, 29, 110, 0.08);
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.32s ease,
+        border-color 0.28s ease;
+    }
+
+    .ios-pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 0 0 1px rgba(23, 54, 245, 0.32),
+        0 22px 44px -14px rgba(23, 54, 245, 0.14);
+    }
+
+    /* iOS Inset Pill Search & Sort Controls */
+    .ios-pill-field {
+      border-radius: 9999px;
+      background: rgba(245, 248, 255, 0.92);
+      border: 1px solid rgba(219, 234, 254, 0.95);
+      box-shadow:
+        inset 0 1px 2px 0 rgba(11, 29, 110, 0.04),
+        0 1px 0 0 rgba(255, 255, 255, 0.9);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ios-pill-field:hover {
+      background: #FFFFFF;
+      border-color: rgba(23, 54, 245, 0.4);
+    }
+
+    .ios-pill-field:focus,
+    .ios-pill-field:focus-within {
+      background: #FFFFFF;
+      border-color: #1736F5;
+      box-shadow:
+        0 0 0 4px rgba(23, 54, 245, 0.12),
+        0 6px 18px -4px rgba(23, 54, 245, 0.12);
+    }
+
+    /* iOS Context Menu & PopUp Card Vibrancy */
+    .ios-popup-surface {
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.98);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 0 0 1px rgba(219, 234, 254, 0.95),
+        0 24px 54px -12px rgba(11, 29, 110, 0.2),
+        0 8px 20px -6px rgba(23, 54, 245, 0.12);
+    }
+
+    /* iOS Modal PopUp Card & Backdrop */
+    .ios-modal-backdrop {
+      background: rgba(11, 29, 110, 0.28);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      transition: opacity 0.28s ease;
+    }
+
+    .ios-modal-card {
+      border-radius: 34px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 0 0 1px rgba(219, 234, 254, 0.95),
+        0 32px 72px -14px rgba(11, 29, 110, 0.28),
+        0 12px 28px -8px rgba(23, 54, 245, 0.14);
+    }
+
+    /* =========================================================================
+       IPHONE / iOS INSPIRED PRODUCT CARD UI/UX (CONCENTRIC RADII & FROSTED GLASS)
+       ========================================================================= */
+    .ios-product-card {
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 0 0 1px rgba(219, 234, 254, 0.92),
+        0 6px 18px -4px rgba(11, 29, 110, 0.05),
+        0 16px 34px -12px rgba(23, 54, 245, 0.08);
+      transition:
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.28s ease;
+      will-change: transform;
+    }
+
+    .ios-product-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.98);
+      box-shadow:
+        inset 0 1px 0 0 rgba(255, 255, 255, 1),
+        0 0 0 1px rgba(23, 54, 245, 0.35),
+        0 14px 30px -6px rgba(11, 29, 110, 0.09),
+        0 26px 52px -12px rgba(23, 54, 245, 0.16);
+    }
+
+    .ios-product-card:active {
+      transform: scale(0.972);
+      transition-duration: 0.14s;
+    }
+
+    /* Concentric Inner Image Frame (28px outer radius - 10px padding = 18px inner radius) */
+    .ios-image-frame {
+      border-radius: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .ios-image-frame {
+        border-radius: 17px;
+      }
+    }
+
+    /* =========================================================================
+       LIQUID BACKGROUND ANIMATION (ORGANIC MORPHING BLOBS + CURSOR ORBS)
+       ========================================================================= */
+    #liquid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FF 52%, #FFFFFF 100%);
+    }
+
+    @keyframes liquidMorphFloatA {
+      0%, 100% {
+        border-radius: 44% 56% 62% 38% / 46% 42% 58% 54%;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+      33% {
+        border-radius: 60% 40% 45% 55% / 58% 60% 40% 42%;
+        transform: translate3d(38px, -28px, 0) rotate(12deg) scale(1.06);
+      }
+      66% {
+        border-radius: 38% 62% 52% 48% / 40% 48% 52% 60%;
+        transform: translate3d(-26px, 24px, 0) rotate(-10deg) scale(0.96);
+      }
+    }
+
+    @keyframes liquidMorphFloatB {
+      0%, 100% {
+        border-radius: 56% 44% 40% 60% / 52% 58% 42% 48%;
+        transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      }
+      50% {
+        border-radius: 42% 58% 60% 40% / 45% 40% 60% 55%;
+        transform: translate3d(-42px, -32px, 0) rotate(-16deg) scale(1.08);
+      }
+    }
+
+    .liquid-morph-blob {
+      position: absolute;
+      filter: blur(84px);
+      will-change: transform, border-radius;
+    }
+
+    #blob-cobalt-top {
+      width: 560px;
+      height: 520px;
+      top: -120px;
+      left: -90px;
+      background: radial-gradient(circle, rgba(23, 54, 245, 0.11) 0%, rgba(59, 130, 246, 0.05) 55%, transparent 78%);
+      animation: liquidMorphFloatA 18s ease-in-out infinite;
+    }
+
+    #blob-gold-mid {
+      width: 540px;
+      height: 500px;
+      top: 34%;
+      right: -110px;
+      background: radial-gradient(circle, rgba(255, 199, 9, 0.17) 0%, rgba(245, 158, 11, 0.06) 55%, transparent 78%);
+      animation: liquidMorphFloatB 22s ease-in-out infinite;
+    }
+
+    #blob-sky-bottom {
+      width: 600px;
+      height: 540px;
+      bottom: -140px;
+      left: 18%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.10) 0%, rgba(23, 54, 245, 0.05) 55%, transparent 78%);
+      animation: liquidMorphFloatA 25s ease-in-out infinite reverse;
+    }
+
+    .liquid-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(92px);
+      will-change: transform;
+    }
+
+    #orb-primary {
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(23, 54, 245, 0.09) 0%, rgba(96, 165, 250, 0.04) 55%, transparent 75%);
+      top: -240px;
+      left: -240px;
+    }
+
+    #orb-secondary {
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(255, 199, 9, 0.15) 0%, rgba(229, 176, 0, 0.06) 55%, transparent 75%);
+      top: -260px;
+      left: -260px;
+    }
+
+    /* =========================================================================
+       DUAL-WAVE SECTION DIVIDERS (1 MENGHADAP KE BAWAH + 1 MENGHADAP KE ATAS)
+       ========================================================================= */
+    .section-wave-separator {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .wave-tier {
+      position: relative;
+      width: 100%;
+      height: 46px;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    @media (min-width: 640px) {
+      .wave-tier {
+        height: 62px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .wave-tier {
+        height: 76px;
+      }
+    }
+
+    .wave-tier-up {
+      z-index: 2;
+    }
+
+    .wave-tier-down {
+      transform: scaleY(-1);
+      margin-top: -1px;
+      z-index: 1;
+    }
+
+    .wave-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      display: block;
+      will-change: transform;
+    }
+
+    @keyframes waveFlowLeft {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @keyframes waveFlowRight {
+      0% {
+        transform: translate3d(-50%, 0, 0);
+      }
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .wave-flow-fast-left {
+      animation: waveFlowLeft 11s linear infinite;
+    }
+
+    .wave-flow-med-right {
+      animation: waveFlowRight 15s linear infinite;
+    }
+
+    .wave-flow-slow-left {
+      animation: waveFlowLeft 20s linear infinite;
+    }
+
+    /* =========================================================================
+       PRODUCT IMAGE SKELETON LOADING SHIMMER
+       ========================================================================= */
+    @keyframes skeletonShimmer {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    .skeleton-shimmer-bar {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.85) 48%,
+        rgba(255, 199, 9, 0.16) 54%,
+        transparent 80%
+      );
+      animation: skeletonShimmer 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      will-change: transform;
+    }
+
+    /* Hide Horizontal Scrollbar on Category Pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth Typewriter Effect Styles */
+    @keyframes typewriterCharIn {
+      0% {
+        opacity: 0;
+        transform: translateY(4px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes typewriterCaretBlink {
+      0%, 100% {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+      50% {
+        opacity: 0.25;
+        transform: scaleY(0.88);
+      }
+    }
+
+    .tw-char {
+      display: inline;
+      animation: typewriterCharIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .tw-gradient-text {
+      background: linear-gradient(135deg, #1736F5 0%, #0E28B8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: #1736F5;
+    }
+
+    .tw-caret {
+      display: inline-block;
+      width: 3px;
+      height: 0.92em;
+      margin-left: 3px;
+      vertical-align: -0.08em;
+      border-radius: 9999px;
+      background-color: #1736F5;
+      box-shadow: 0 0 10px rgba(23, 54, 245, 0.42);
+      transition: opacity 0.2s ease;
+    }
+
+    .tw-caret.is-idle {
+      animation: typewriterCaretBlink 1.35s ease-in-out infinite;
+    }
+
+    /* Reduce Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .liquid-orb,
+      .liquid-morph-blob,
+      .site-header.is-popup,
+      .ios-product-card,
+      .ios-btn-primary,
+      .ios-btn-gold,
+      .ios-btn-glass,
+      .tw-char,
+      .tw-caret,
+      .wave-flow-fast-left,
+      .wave-flow-med-right,
+      .wave-flow-slow-left,
+      .skeleton-shimmer-bar {
+        transition: none !important;
+        animation: none !important;
+      }
+      #orb-primary {
+        transform: translate3d(25vw, 22vh, 0) !important;
+      }
+      #orb-secondary {
+        transform: translate3d(68vw, 45vh, 0) !important;
+      }
+    }
+
+    /* iOS-Style Minimalist Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F5F8FF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(23, 54, 245, 0.22);
+      border-radius: 9999px;
+      border: 2px solid #F5F8FF;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(23, 54, 245, 0.48);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-[#FFC709]/40 selection:text-[#0B1D6E] relative min-h-screen flex flex-col bg-[#FFFFFF] text-[#0B1D6E]">
+
+  <!-- 1. ENHANCED LIQUID BACKGROUND ANIMATION (ORGANIC MORPHING BLOBS + CURSOR ORBS) -->
+  <div id="liquid-bg" aria-hidden="true">
+    <div id="blob-cobalt-top" class="liquid-morph-blob"></div>
+    <div id="blob-gold-mid" class="liquid-morph-blob"></div>
+    <div id="blob-sky-bottom" class="liquid-morph-blob"></div>
+    <div id="orb-secondary" class="liquid-orb"></div>
+    <div id="orb-primary" class="liquid-orb"></div>
+    <div class="absolute inset-0 bg-cyber-grid"></div>
+  </div>
+
+  <!-- Spacer to Prevent Layout Jump When Header Floats on Scroll -->
+  <div id="header-spacer" class="w-full h-0" aria-hidden="true"></div>
+
+  <!-- 2. HEADER / NAVBAR (IPHONE DYNAMIC ISLAND POPUP-ON-SCROLL) -->
+  <header id="site-header" class="site-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-[70px] gap-3">
+        <!-- Brand Logo with iOS App Icon Squircle -->
+        <a href="#home" class="flex items-center gap-2.5 group min-h-[44px] shrink-0 focus:outline-none active:scale-[0.97] transition-transform" aria-label="Beranda YanaMiku">
+          <div class="w-9 h-9 rounded-[13px] bg-gradient-to-br from-[#2443FF] via-[#1736F5] to-[#0B1D6E] flex items-center justify-center ios-app-icon group-hover:scale-105">
+            <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M5 6L14 15L23 6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 15V23" stroke="#FFC709" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M8 21L11.5 17.5M20 21L16.5 17.5" stroke="#FFC709" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#0B1D6E] group-hover:text-[#1736F5] transition-colors">
+              Yana<span class="text-[#1736F5]">Miku</span>
+            </span>
+            <span class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#3B5599] -mt-0.5 hidden sm:block">
+              JAGONYA AUTOMATION
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Navigasi Utama">
+          <a href="#home" class="text-sm font-semibold text-[#0B1D6E] hover:text-[#1736F5] active:scale-95 transition-all py-2">Home</a>
+          <a href="#katalog" class="text-sm font-semibold text-[#0B1D6E] hover:text-[#1736F5] active:scale-95 transition-all py-2">Katalog EA</a>
+          <a href="#tentang-kami" class="text-sm font-semibold text-[#0B1D6E] hover:text-[#1736F5] active:scale-95 transition-all py-2">Tentang Kami</a>
+        </nav>
+
+        <!-- Right Header Controls: iOS Capsule Search Trigger & Mobile Menu Button -->
+        <div class="flex items-center gap-2">
+          <button
+            id="nav-search-btn"
+            type="button"
+            aria-label="Cari produk Expert Advisor"
+            class="ios-btn-glass min-w-[42px] min-h-[42px] px-4 rounded-full text-[#0B1D6E] flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-[#1736F5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span class="hidden sm:inline text-xs font-bold text-[#0B1D6E]">Cari EA</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Buka menu navigasi"
+            class="ios-btn-glass md:hidden min-w-[42px] min-h-[42px] rounded-full text-[#0B1D6E] flex items-center justify-center cursor-pointer"
+          >
+            <svg id="menu-icon-open" class="w-5 h-5 text-[#1736F5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="6" y2="6"></line>
+              <line x1="4" x2="20" y1="12" y2="12"></line>
+              <line x1="4" x2="20" y1="18" y2="18"></line>
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 text-[#1736F5] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- iOS Control-Center Style Mobile PopUp Navigation Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-[#DBEAFE]/80 bg-white/95 backdrop-blur-2xl rounded-b-[28px] overflow-hidden">
+      <div class="px-3.5 pt-2.5 pb-3.5 divide-y divide-[#DBEAFE]/60">
+        <a href="#home" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#0B1D6E] hover:bg-[#F5F8FF] hover:text-[#1736F5] active:scale-[0.98] transition-all min-h-[46px]">
+          <span>Home</span>
+          <span class="w-6 h-6 rounded-full bg-[#EDF2FF] flex items-center justify-center text-[#1736F5]">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </span>
+        </a>
+        <a href="#katalog" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#0B1D6E] hover:bg-[#F5F8FF] hover:text-[#1736F5] active:scale-[0.98] transition-all min-h-[46px]">
+          <span>Katalog EA</span>
+          <span class="w-6 h-6 rounded-full bg-[#EDF2FF] flex items-center justify-center text-[#1736F5]">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </span>
+        </a>
+        <a href="#tentang-kami" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#0B1D6E] hover:bg-[#F5F8FF] hover:text-[#1736F5] active:scale-[0.98] transition-all min-h-[46px]">
+          <span>Tentang Kami</span>
+          <span class="w-6 h-6 rounded-full bg-[#EDF2FF] flex items-center justify-center text-[#1736F5]">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-grow">
+    <!-- 3. HERO SECTION & PURE BORDERLESS NEURAL NETWORK ANIMATION -->
+    <section id="home" class="pt-10 pb-10 sm:pt-16 sm:pb-14 lg:pt-20 lg:pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left Column: iOS Frosted Capsule Badge, Headline, Description, iOS Pill Action Buttons -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="hero-stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EDF2FF]/90 backdrop-blur-md border border-[#DBEAFE] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_12px_rgba(23,54,245,0.06)] text-[#0B1D6E] text-xs font-mono font-bold tracking-wider">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#FFC709] ring-2 ring-[#1736F5]/25 animate-pulse"></span>
+              <span>EXPERT ADVISOR • MT4 / MT5</span>
+            </div>
+
+            <h1
+              aria-label="Upgrade Your Trading Experience"
+              class="hero-stagger relative font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] tracking-tight text-[#0B1D6E]"
+            >
+              <!-- Zero-Layout-Shift Invisible Ghost Text Spacer -->
+              <span aria-hidden="true" class="invisible select-none pointer-events-none block">
+                Upgrade Your
+                <span class="block">Trading Experience</span>
+              </span>
+
+              <!-- Live Animated Typewriter Layer -->
+              <span aria-hidden="true" class="absolute inset-0 block">
+                <span id="tw-line-1"></span><span id="tw-caret-1" class="tw-caret"></span>
+                <span class="block">
+                  <span id="tw-line-2" class="tw-gradient-text"></span><span id="tw-caret-2" class="tw-caret hidden"></span>
+                </span>
+              </span>
+            </h1>
+
+            <p class="hero-stagger text-[#3B5599] text-base sm:text-lg leading-relaxed max-w-2xl">
+              Koleksi Expert Advisor (EA) presisi tinggi dari <strong class="text-[#0B1D6E] font-bold">YanaMiku</strong> untuk MetaTrader 4 & MetaTrader 5. Dirancang untuk otomatisasi eksekusi tanpa emosi, perlindungan risiko terukur, dan efisiensi maksimal di berbagai kondisi pasar.
+            </p>
+
+            <!-- iOS Pill Action Button Group: Jelajahi Katalog + Toko Shopee + Telegram Side-by-Side -->
+            <div class="hero-stagger pt-2 flex flex-wrap items-center gap-3">
+              <!-- 1. Primary iOS Pill Button -->
+              <a
+                href="#katalog"
+                class="ios-btn-primary inline-flex items-center justify-center gap-2 min-h-[48px] px-6 sm:px-7 py-3 rounded-full font-bold text-sm sm:text-[15px] text-[#FFFFFF]"
+              >
+                <span>Jelajahi Katalog</span>
+                <svg class="w-4 h-4 text-[#FFC709]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7l10 10"></path>
+                  <path d="M17 7v10H7"></path>
+                </svg>
+              </a>
+
+              <!-- 2. Secondary iOS Gold Pill Button: Toko Shopee -->
+              <a
+                id="hero-shopee-link"
+                href="https://shopee.co.id/yanamiku"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ios-btn-gold inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-extrabold text-sm sm:text-[15px] text-[#0B1D6E]"
+              >
+                <svg class="w-4 h-4 text-[#0B1D6E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                  <path d="M3 6h18"></path>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span>Toko Shopee</span>
+              </a>
+
+              <!-- 3. Tertiary iOS Frosted Glass Pill Button: Telegram -->
+              <a
+                id="hero-telegram-link"
+                href="https://t.me/YanaMiku"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ios-btn-glass inline-flex items-center justify-center gap-2 min-h-[48px] px-6 py-3 rounded-full font-bold text-sm sm:text-[15px] text-[#1736F5]"
+              >
+                <svg class="w-4 h-4 text-[#1736F5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z"></path>
+                  <path d="M22 2 11 13"></path>
+                </svg>
+                <span>Telegram</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: PURE BORDERLESS NEURAL NETWORK ANIMATION ONLY -->
+          <div class="lg:col-span-6 hero-hud">
+            <div id="nn-canvas-container" class="w-full h-[290px] sm:h-[340px] lg:h-[375px] relative bg-transparent">
+              <canvas
+                id="neural-network-canvas"
+                class="w-full h-full block cursor-crosshair bg-transparent"
+                aria-label="Visualisasi animasi 3 sumber jaringan saraf yang menyebar menjadi 60 helai serat bercahaya menuju matriks biner"
+              ></canvas>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION SEPARATOR 1: HERO -> KATALOG EA
+         (ATAS: GELOMBANG MENGHADAP KE ATAS | BAWAH: GELOMBANG TERBALIK KE BAWAH)
+         ========================================================================= -->
+    <div class="section-wave-separator -mb-px bg-transparent" aria-hidden="true">
+      <div class="wave-tier wave-tier-up bg-transparent">
+        <svg class="wave-track wave-flow-slow-left" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,44 C360,112 720,8 1080,62 C1260,88 1360,62 1440,44 C1800,112 2160,8 2520,62 C2700,88 2800,62 2880,44 L2880,120 L0,120 Z"
+            fill="#DBEAFE"
+            fill-opacity="0.65"
+          />
+        </svg>
+        <svg class="wave-track wave-flow-fast-left" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,74 C360,22 720,116 1080,66 C1260,42 1360,66 1440,74 C1800,22 2160,116 2520,66 C2700,42 2800,66 2880,74 L2880,120 L0,120 Z"
+            fill="#E6EEFF"
+          />
+          <path
+            d="M0,74 C360,22 720,116 1080,66 C1260,42 1360,66 1440,74 C1800,22 2160,116 2520,66 C2700,42 2800,66 2880,74"
+            fill="none"
+            stroke="#1736F5"
+            stroke-opacity="0.34"
+            stroke-width="2.5"
+          />
+        </svg>
+      </div>
+
+      <div class="wave-tier wave-tier-down bg-[#F5F8FF]">
+        <svg class="wave-track wave-flow-med-right" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,46 C360,112 720,10 1080,64 C1260,90 1360,64 1440,46 C1800,112 2160,10 2520,64 C2700,90 2800,64 2880,46 L2880,120 L0,120 Z"
+            fill="#DBEAFE"
+            fill-opacity="0.55"
+          />
+        </svg>
+        <svg class="wave-track wave-flow-fast-left" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,72 C360,18 720,114 1080,62 C1260,38 1360,62 1440,72 C1800,18 2160,114 2520,62 C2700,38 2800,62 2880,72 L2880,120 L0,120 Z"
+            fill="#E6EEFF"
+          />
+          <path
+            d="M0,72 C360,18 720,114 1080,62 C1260,38 1360,62 1440,72 C1800,18 2160,114 2520,62 C2700,38 2800,62 2880,72"
+            fill="none"
+            stroke="#FFC709"
+            stroke-opacity="0.88"
+            stroke-width="2.5"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- 4. PRODUCT CATALOG SECTION -->
+    <section id="katalog" class="py-12 sm:py-16 bg-[#F5F8FF] relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Title & iOS Pill Live Counter -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#1736F5] uppercase tracking-wider mb-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#FFC709]"></span>
+              <span>Official Product Catalog</span>
+            </div>
+            <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#0B1D6E] tracking-tight">
+              Katalog Expert Advisor
+            </h2>
+          </div>
+          <p id="product-count" class="text-xs sm:text-sm font-mono font-semibold text-[#0B1D6E] bg-[#FFFFFF]/90 backdrop-blur-md border border-[#DBEAFE] shadow-[inset_0_1px_0_rgba(255,255,255,1),0_4px_12px_rgba(11,29,110,0.04)] px-4 py-2 rounded-full self-start sm:self-auto">
+            Menampilkan 9 dari 9 Expert Advisor
+          </p>
+        </div>
+
+        <!-- iOS Frosted Glass Catalog Toolbar: Pill Search, iOS Context Sort PopUp, iOS Category Pills -->
+        <div class="ios-glass-panel p-4 sm:p-5 mb-7 space-y-4 relative z-30">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+            <!-- Real-Time iOS Spotlight-Style Pill Search Input -->
+            <div class="md:col-span-7 lg:col-span-8 relative">
+              <label for="search-input" class="sr-only">Cari nama Expert Advisor</label>
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <svg class="w-4 h-4 text-[#1736F5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+              </div>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Cari nama Expert Advisor (contoh: Gemini, Hydra, News)..."
+                autocomplete="off"
+                class="ios-pill-field w-full min-h-[46px] pl-11 pr-11 py-2.5 text-sm text-[#0B1D6E] placeholder-[#3B5599]/75 outline-none"
+              />
+              <button
+                id="clear-search-btn"
+                type="button"
+                aria-label="Hapus kata kunci pencarian"
+                class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#3B5599] hover:text-[#1736F5] active:scale-90 transition-transform cursor-pointer min-w-[40px] justify-center"
+              >
+                <span class="w-5 h-5 rounded-full bg-[#DBEAFE]/80 flex items-center justify-center">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <!-- iOS Pill Trigger & Context Menu PopUp Card for Sorting -->
+            <div class="md:col-span-5 lg:col-span-4 relative" id="sort-dropdown-wrapper">
+              <button
+                id="sort-dropdown-trigger"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="sort-dropdown-menu"
+                class="ios-pill-field w-full min-h-[46px] px-4 py-2.5 text-sm text-[#0B1D6E] flex items-center justify-between gap-2 cursor-pointer active:scale-[0.985]"
+              >
+                <span class="flex items-center gap-2 min-w-0">
+                  <svg class="w-4 h-4 text-[#1736F5] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18"></path>
+                    <path d="M7 12h10"></path>
+                    <path d="M10 18h4"></path>
+                  </svg>
+                  <span class="text-[#3B5599] text-xs sm:text-sm shrink-0">Urutkan:</span>
+                  <span id="sort-selected-label" class="font-bold text-[#0B1D6E] truncate">
+                    Urutan Unggulan
+                  </span>
+                </span>
+                <svg
+                  id="sort-dropdown-chevron"
+                  class="w-4 h-4 text-[#1736F5] shrink-0 transition-transform duration-200"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+
+              <!-- iOS Context Menu PopUp Card -->
+              <div
+                id="sort-dropdown-menu"
+                role="listbox"
+                aria-label="Pilihan Urutan Produk"
+                class="hidden absolute right-0 left-0 mt-2.5 ios-popup-surface p-1.5 z-50 overflow-hidden divide-y divide-[#DBEAFE]/55"
+              >
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected="true"
+                  data-sort-value="default"
+                  data-sort-label="Urutan Unggulan"
+                  class="sort-option-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold flex items-center justify-between gap-2 bg-[#EDF2FF] text-[#0B1D6E] hover:bg-[#1736F5] hover:text-[#FFFFFF] active:scale-[0.98] transition-all cursor-pointer group"
+                >
+                  <span>Urutan Unggulan</span>
+                  <span class="sort-check-icon w-5 h-5 rounded-full bg-[#FFC709] text-[#0B1D6E] shadow-sm flex items-center justify-center">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected="false"
+                  data-sort-value="price-asc"
+                  data-sort-label="Harga: Termurah"
+                  class="sort-option-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold flex items-center justify-between gap-2 text-[#0B1D6E] hover:bg-[#1736F5] hover:text-[#FFFFFF] active:scale-[0.98] transition-all cursor-pointer group"
+                >
+                  <span>Harga: Termurah</span>
+                  <span class="sort-check-icon w-5 h-5 rounded-full bg-[#FFC709] text-[#0B1D6E] shadow-sm items-center justify-center hidden">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected="false"
+                  data-sort-value="price-desc"
+                  data-sort-label="Harga: Termahal"
+                  class="sort-option-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold flex items-center justify-between gap-2 text-[#0B1D6E] hover:bg-[#1736F5] hover:text-[#FFFFFF] active:scale-[0.98] transition-all cursor-pointer group"
+                >
+                  <span>Harga: Termahal</span>
+                  <span class="sort-check-icon w-5 h-5 rounded-full bg-[#FFC709] text-[#0B1D6E] shadow-sm items-center justify-center hidden">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  role="option"
+                  aria-selected="false"
+                  data-sort-value="name-asc"
+                  data-sort-label="Nama: A - Z"
+                  class="sort-option-btn w-full min-h-[44px] px-3.5 py-2.5 rounded-2xl text-left text-sm font-semibold flex items-center justify-between gap-2 text-[#0B1D6E] hover:bg-[#1736F5] hover:text-[#FFFFFF] active:scale-[0.98] transition-all cursor-pointer group"
+                >
+                  <span>Nama: A - Z</span>
+                  <span class="sort-check-icon w-5 h-5 rounded-full bg-[#FFC709] text-[#0B1D6E] shadow-sm items-center justify-center hidden">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5"></path>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- iOS Capsule Category Filter Pills -->
+          <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" role="tablist" aria-label="Filter kategori produk">
+            <!-- Dynamically rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Shopee-Style Responsive Product Grid (2 cols mobile, 3 cols tablet, 4 cols desktop) -->
+        <div
+          id="product-grid"
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6 relative z-10"
+        >
+          <!-- Dynamically rendered via JS -->
+        </div>
+
+        <!-- iOS Alert-Style Empty Search / Filter PopUp Card -->
+        <div id="empty-state" class="hidden ios-glass-panel p-10 sm:p-14 text-center max-w-lg mx-auto my-6">
+          <div class="w-16 h-16 rounded-[20px] bg-gradient-to-br from-[#EDF2FF] to-[#DBEAFE] border border-white shadow-[inset_0_1px_0_rgba(255,255,255,1),0_8px_20px_rgba(23,54,245,0.1)] flex items-center justify-center mx-auto mb-5 text-[#1736F5]">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-[#0B1D6E] mb-2">
+            Produk Tidak Ditemukan
+          </h3>
+          <p class="text-sm text-[#3B5599] mb-6">
+            Tidak ada Expert Advisor yang sesuai dengan kata kunci atau kategori yang dipilih.
+          </p>
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="ios-btn-gold inline-flex items-center justify-center gap-2 min-h-[46px] px-7 py-2.5 rounded-full text-sm font-extrabold text-[#0B1D6E] cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>Reset Filter</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION SEPARATOR 2: KATALOG EA -> TENTANG KAMI
+         (ATAS: GELOMBANG MENGHADAP KE ATAS | BAWAH: GELOMBANG TERBALIK KE BAWAH)
+         ========================================================================= -->
+    <div class="section-wave-separator -mt-px bg-transparent" aria-hidden="true">
+      <div class="wave-tier wave-tier-up bg-[#F5F8FF]">
+        <svg class="wave-track wave-flow-slow-left" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,44 C360,112 720,8 1080,62 C1260,88 1360,62 1440,44 C1800,112 2160,8 2520,62 C2700,88 2800,62 2880,44 L2880,120 L0,120 Z"
+            fill="#DBEAFE"
+            fill-opacity="0.65"
+          />
+        </svg>
+        <svg class="wave-track wave-flow-fast-left" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,74 C360,22 720,116 1080,66 C1260,42 1360,66 1440,74 C1800,22 2160,116 2520,66 C2700,42 2800,66 2880,74 L2880,120 L0,120 Z"
+            fill="#E6EEFF"
+          />
+          <path
+            d="M0,74 C360,22 720,116 1080,66 C1260,42 1360,66 1440,74 C1800,22 2160,116 2520,66 C2700,42 2800,66 2880,74"
+            fill="none"
+            stroke="#FFC709"
+            stroke-opacity="0.92"
+            stroke-width="2.6"
+          />
+        </svg>
+      </div>
+
+      <div class="wave-tier wave-tier-down bg-transparent">
+        <svg class="wave-track wave-flow-med-right" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,48 C360,114 720,12 1080,66 C1260,92 1360,66 1440,48 C1800,114 2160,12 2520,66 C2700,92 2800,66 2880,48 L2880,120 L0,120 Z"
+            fill="#DBEAFE"
+            fill-opacity="0.55"
+          />
+        </svg>
+        <svg class="wave-track wave-flow-fast-left" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M0,74 C360,20 720,116 1080,64 C1260,40 1360,64 1440,74 C1800,20 2160,116 2520,64 C2700,40 2800,64 2880,74 L2880,120 L0,120 Z"
+            fill="#E6EEFF"
+          />
+          <path
+            d="M0,74 C360,20 720,116 1080,64 C1260,40 1360,64 1440,74 C1800,20 2160,116 2520,64 C2700,40 2800,64 2880,74"
+            fill="none"
+            stroke="#1736F5"
+            stroke-opacity="0.34"
+            stroke-width="2.4"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- 5. MENGAPA MEMILIH KAMI / TENTANG KAMI (3 iOS FROSTED SQUIRCLE PILLAR CARDS) -->
+    <section id="tentang-kami" class="py-12 sm:py-16 bg-transparent reveal-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <div class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#1736F5] uppercase tracking-wider mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#FFC709]"></span>
+            <span>Tentang YanaMiku</span>
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-[#0B1D6E] tracking-tight">
+            Mengapa Memilih Kami
+          </h2>
+          <p class="text-sm sm:text-base text-[#3B5599] mt-2.5 leading-relaxed">
+            Setiap Expert Advisor dikembangkan dengan standar rekayasa perangkat lunak finansial untuk menjaga kecepatan eksekusi, disiplin manajemen modal, dan kestabilan jangka panjang.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Pillar 1 -->
+          <div class="ios-glass-panel ios-pillar-card p-6 sm:p-7">
+            <div class="w-12 h-12 rounded-[16px] bg-gradient-to-br from-[#2443FF] to-[#1736F5] flex items-center justify-center text-[#FFC709] mb-5 ios-app-icon">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-[#0B1D6E] mb-2.5">
+              Eksekusi Presisi Rendah Latensi
+            </h3>
+            <p class="text-sm text-[#3B5599] leading-relaxed">
+              Algoritma teroptimasi yang merespons pergerakan tick harga secara real-time di platform MetaTrader 4 maupun MetaTrader 5 tanpa jeda emosional.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="ios-glass-panel ios-pillar-card p-6 sm:p-7">
+            <div class="w-12 h-12 rounded-[16px] bg-gradient-to-br from-[#FFD12E] to-[#FFC709] border border-[#E5B000] flex items-center justify-center text-[#0B1D6E] mb-5 ios-app-icon-gold">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-[#0B1D6E] mb-2.5">
+              Manajemen Risiko Adaptif
+            </h3>
+            <p class="text-sm text-[#3B5599] leading-relaxed">
+              Dilengkapi filter spread otomatis, pembatasan drawdown ekuitas, serta kalkulasi lot dinamis yang menyesuaikan ketahanan akun trading Anda.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="ios-glass-panel ios-pillar-card p-6 sm:p-7">
+            <div class="w-12 h-12 rounded-[16px] bg-gradient-to-br from-[#2443FF] to-[#1736F5] flex items-center justify-center text-[#FFC709] mb-5 ios-app-icon">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="3"></rect>
+                <path d="M9 12h6"></path>
+                <path d="M12 9v6"></path>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-[#0B1D6E] mb-2.5">
+              Lisensi & Dukungan Terstruktur
+            </h3>
+            <p class="text-sm text-[#3B5599] leading-relaxed">
+              Panduan instalasi lengkap, file preset siap pakai, serta pembaruan parameter berkala untuk kompatibilitas VPS 24 jam dan berbagai jenis akun broker.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       SECTION SEPARATOR 3: TENTANG KAMI -> FOOTER
+       (ATAS: GELOMBANG MENGHADAP KE ATAS | BAWAH: GELOMBANG TERBALIK KE BAWAH)
+       ========================================================================= -->
+  <div class="section-wave-separator -mb-px bg-transparent" aria-hidden="true">
+    <div class="wave-tier wave-tier-up bg-transparent">
+      <svg class="wave-track wave-flow-slow-left" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M0,48 C360,110 720,12 1080,64 C1260,90 1360,64 1440,48 C1800,110 2160,12 2520,64 C2700,90 2800,64 2880,48 L2880,120 L0,120 Z"
+          fill="#DBEAFE"
+          fill-opacity="0.65"
+        />
+      </svg>
+      <svg class="wave-track wave-flow-fast-left" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M0,74 C360,22 720,116 1080,64 C1260,38 1360,64 1440,74 C1800,22 2160,116 2520,64 C2700,38 2800,64 2880,74 L2880,120 L0,120 Z"
+          fill="#E6EEFF"
+        />
+        <path
+          d="M0,74 C360,22 720,116 1080,64 C1260,38 1360,64 1440,74 C1800,22 2160,116 2520,64 C2700,38 2800,64 2880,74"
+          fill="none"
+          stroke="#1736F5"
+          stroke-opacity="0.34"
+          stroke-width="2.5"
+        />
+      </svg>
+    </div>
+
+    <div class="wave-tier wave-tier-down bg-[#F5F8FF]">
+      <svg class="wave-track wave-flow-med-right" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M0,48 C360,112 720,12 1080,64 C1260,90 1360,64 1440,48 C1800,112 2160,12 2520,64 C2700,90 2800,64 2880,48 L2880,120 L0,120 Z"
+          fill="#DBEAFE"
+          fill-opacity="0.55"
+        />
+      </svg>
+      <svg class="wave-track wave-flow-fast-left" viewBox="0 0 2880 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M0,74 C360,20 720,116 1080,64 C1260,40 1360,64 1440,74 C1800,20 2160,116 2520,64 C2700,40 2800,64 2880,74 L2880,120 L0,120 Z"
+          fill="#E6EEFF"
+        />
+        <path
+          d="M0,74 C360,20 720,116 1080,64 C1260,40 1360,64 1440,74 C1800,20 2160,116 2520,64 C2700,40 2800,64 2880,74"
+          fill="none"
+          stroke="#FFC709"
+          stroke-opacity="0.88"
+          stroke-width="2.5"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <!-- 6. CLEAN FOOTER (CRISP WHITE & SOFT BLUE) -->
+  <footer class="relative z-10 bg-[#F5F8FF] reveal-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-[#DBEAFE]">
+        <!-- Brand & Store Summary -->
+        <div class="space-y-2.5 max-w-md">
+          <a href="#home" class="inline-flex items-center gap-2.5 min-h-[40px] active:scale-[0.97] transition-transform">
+            <div class="w-8 h-8 rounded-[11px] bg-gradient-to-br from-[#2443FF] to-[#1736F5] flex items-center justify-center ios-app-icon">
+              <svg class="w-4 h-4" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M5 6L14 15L23 6" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 15V23" stroke="#FFC709" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-display font-extrabold text-lg text-[#0B1D6E] leading-tight">
+                Yana<span class="text-[#1736F5]">Miku</span>
+              </span>
+              <span class="text-[10px] font-mono font-semibold uppercase tracking-widest text-[#3B5599]">
+                JAGONYA AUTOMATION
+              </span>
+            </div>
+          </a>
+          <p class="text-sm text-[#3B5599] leading-relaxed">
+            Katalog resmi Expert Advisor (EA) dan utilitas trading algoritmik modern untuk platform MetaTrader 4 & 5. Dirancang untuk presisi, keandalan, dan kemudahan operasional.
+          </p>
+        </div>
+
+        <!-- Quick Navigation Links -->
+        <nav class="flex flex-wrap items-center gap-6 text-sm font-semibold" aria-label="Navigasi Footer">
+          <a href="#home" class="text-[#3B5599] hover:text-[#1736F5] active:scale-95 transition-all py-1">Home</a>
+          <a href="#katalog" class="text-[#3B5599] hover:text-[#1736F5] active:scale-95 transition-all py-1">Katalog EA</a>
+          <a href="#tentang-kami" class="text-[#3B5599] hover:text-[#1736F5] active:scale-95 transition-all py-1">Tentang Kami</a>
+        </nav>
+      </div>
+
+      <!-- Copyright & Risk Notice -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#3B5599]">
+        <p class="font-semibold text-[#0B1D6E]">© <span id="current-year">2026</span> YanaMiku. Hak Cipta Dilindungi Undang-Undang.</p>
+        <p class="text-center sm:text-right max-w-md">
+          Trading forex & komoditas memiliki risiko tinggi. Gunakan manajemen risiko yang bijak.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       7. IPHONE / iOS PRODUCT QUICK-VIEW POPUP CARD (SHEET / MODAL)
+       ========================================================================= -->
+  <div
+    id="ios-product-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ios-modal-title"
+    class="hidden fixed inset-0 z-[80] flex items-end sm:items-center justify-center p-3 sm:p-6"
+  >
+    <!-- Frosted Blur Backdrop -->
+    <div id="ios-modal-backdrop" class="ios-modal-backdrop fixed inset-0 opacity-0" aria-hidden="true"></div>
+
+    <!-- iPhone PopUp Card Container -->
+    <div
+      id="ios-modal-card"
+      class="ios-modal-card relative z-10 w-full max-w-[440px] overflow-hidden opacity-0 translate-y-6 scale-95"
+    >
+      <!-- iOS Top Grabber Handle (Mobile Sheet Affordance) & Close Circle Button -->
+      <div class="pt-2.5 px-4 pb-1 flex items-center justify-between">
+        <span class="w-8" aria-hidden="true"></span>
+        <span class="w-10 h-1.5 rounded-full bg-[#0B1D6E]/15 sm:hidden" aria-hidden="true"></span>
+        <button
+          id="ios-modal-close-btn"
+          type="button"
+          aria-label="Tutup PopUp detail produk"
+          class="w-8 h-8 rounded-full bg-[#F5F8FF] hover:bg-[#EDF2FF] border border-[#DBEAFE] text-[#0B1D6E] flex items-center justify-center active:scale-90 transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Concentric iOS Image Showcase -->
+      <div class="px-4 pt-1">
+        <div class="rounded-[22px] relative w-full aspect-[16/11] bg-[#F5F8FF] overflow-hidden ring-1 ring-[#0B1D6E]/[0.06]">
+          <img
+            id="ios-modal-img"
+            src=""
+            alt=""
+            class="w-full h-full object-cover object-center"
+          />
+        </div>
+      </div>
+
+      <!-- iOS PopUp Card Body -->
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span
+              id="ios-modal-category"
+              class="inline-flex items-center px-3 py-1 rounded-full bg-[#EDF2FF] border border-[#DBEAFE] text-[11px] font-bold text-[#1736F5]"
+            >
+              AI Trading
+            </span>
+            <span class="text-[11px] font-mono font-semibold text-[#3B5599]">
+              MT4 / MT5 READY
+            </span>
+          </div>
+
+          <h3 id="ios-modal-title" class="font-display font-extrabold text-xl text-[#0B1D6E] leading-snug pt-0.5">
+            Expert Advisor
+          </h3>
+        </div>
+
+        <!-- iOS Grouped Inset Spec List -->
+        <div class="rounded-[20px] bg-[#F5F8FF] border border-[#DBEAFE]/85 divide-y divide-[#DBEAFE]/75 text-xs">
+          <div class="px-4 py-2.5 flex items-center justify-between">
+            <span class="text-[#3B5599] font-medium">Harga Lisensi</span>
+            <span id="ios-modal-price" class="font-mono font-extrabold text-base text-[#0B1D6E]">
+              Rp 0
+            </span>
+          </div>
+          <div class="px-4 py-2.5 flex items-center justify-between">
+            <span class="text-[#3B5599] font-medium">Kompatibilitas</span>
+            <span class="font-semibold text-[#0B1D6E]">MetaTrader 4 & 5 • VPS 24/7</span>
+          </div>
+          <div class="px-4 py-2.5 flex items-center justify-between">
+            <span class="text-[#3B5599] font-medium">Paket Termasuk</span>
+            <span class="font-semibold text-[#0B1D6E]">File EA, Preset & Panduan</span>
+          </div>
+        </div>
+
+        <!-- iOS Pill Action Buttons -->
+        <div class="pt-1 flex items-center gap-2.5">
+          <button
+            id="ios-modal-cancel-btn"
+            type="button"
+            class="ios-btn-glass min-h-[46px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold text-[#3B5599] cursor-pointer"
+          >
+            Tutup
+          </button>
+          <a
+            id="ios-modal-shopee-link"
+            href="https://shopee.co.id/yanamiku"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ios-btn-gold flex-1 min-h-[46px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold text-[#0B1D6E] flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 text-[#0B1D6E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+              <path d="M3 6h18"></path>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span>Beli di Shopee</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT (ES MODULE: STORE_CONFIG + DEFAULT PRODUCTS + DATA.JSON POLL + MOTION + LENIS + NEURAL NETWORK + iOS POPUP CARD) -->
+  <script type="module">
+    /**
+     * =========================================================================
+     * 1. KONFIGURASI TOKO & DEFAULT PRODUK + SINKRONISASI DATA DARI data.json
+     * =========================================================================
+     */
+    const STORE_CONFIG = {
+      storeName: 'YanaMiku',
+      shopeeStoreUrl: 'https://shopee.co.id/yanamiku',
+      telegramUrl: 'https://t.me/YanaMiku',
+      dataSourceUrl: 'data.json',
+      pollIntervalMs: 10000,
+    };
+
+    const BASE_CATEGORIES = [
+      'Semua',
+      'AI Trading',
+      'Grid & Averaging',
+      'News & Momentum',
+      'Trade Utility',
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'ea-01',
+        name: 'Gemini AI Neural Scalper MT5',
+        price: 349000,
+        category: 'AI Trading',
+        image: '',
+        shopeeUrl: 'https://shopee.co.id/yanamiku',
+      },
+      {
+        id: 'ea-02',
+        name: 'Hydra Smart Grid Pro MT4/MT5',
+        price: 275000,
+        category: 'Grid & Averaging',
+        image: '',
+        shopeeUrl: 'https://shopee.co.id/yanamiku',
+      },
+      {
+        id: 'ea-03',
+        name: 'News Impulse Hunter NFP & FOMC',
+        price: 299000,
+        category: 'News & Momentum',
+        image: '',
+        shopeeUrl: 'https://shopee.co.id/yanamiku',
+      },
+      {
+        id: 'ea-04',
+        name: 'Miku XAUUSD Gold Master AI',
+        price: 425000,
+        category: 'AI Trading',
+        image: '',
+        shopeeUrl: 'https://shopee.co.id/yanamiku',
+      },
+      {
+        id: 'ea-05',
+        name: 'Quantum Equity Guard & Trailing Utility',
+        price: 165000,
+        category: 'Trade Utility',
+        image: '',
+        shopeeUrl: 'https://shopee.co.id/yanamiku',
+      },
+      {
+        id: 'ea-06',
+        name: 'Vortex Adaptive Averaging Engine',
+        price: 249000,
+        category: 'Grid & Averaging',
+        image: '',
+        shopeeUrl: 'https://shopee.co.id/yanamiku',
+      },
+      {
+        id: 'ea-07',
+        name: 'Momentum Breakout Sniper Pro',
+        price: 315000,
+        category: 'News & Momentum',
+        image: '',
+        shopeeUrl: 'https://shopee.co.id/yanamiku',
+      },
+      {
+        id: 'ea-08',
+        name: 'One-Click Risk & Lot Calculator Panel',
+        price: 145000,
+        category: 'Trade Utility',
+        image: '',
+        shopeeUrl: 'https://shopee.co.id/yanamiku',
+      },
+      {
+        id: 'ea-09',
+        name: 'DeepPattern Multi-Pair Fusion EA',
+        price: 489000,
+        category: 'AI Trading',
+        image: '',
+        shopeeUrl: 'https://shopee.co.id/yanamiku',
+      },
+    ];
+
+    let productsData = [...DEFAULT_PRODUCTS];
+    let categoriesList = [...BASE_CATEGORIES];
+    let lastProductsSnapshot = JSON.stringify(DEFAULT_PRODUCTS);
+    let lastCategoriesSnapshot = JSON.stringify(BASE_CATEGORIES);
+    let isFetchingProducts = false;
+
+    function normalizeProductItem(raw, index) {
+      return {
+        id: String(raw?.id ?? `ea-${String(index + 1).padStart(2, '0')}`),
+        name: String(raw?.name ?? 'Expert Advisor'),
+        price: Number(raw?.price ?? 0),
+        category: String(raw?.category ?? 'Trade Utility'),
+        image: String(raw?.image ?? ''),
+        shopeeUrl: String(raw?.shopeeUrl ?? STORE_CONFIG.shopeeStoreUrl),
+      };
+    }
+
+    function computeCategories(items) {
+      const merged = [...BASE_CATEGORIES];
+      items.forEach((item) => {
+        if (item.category && !merged.includes(item.category)) {
+          merged.push(item.category);
+        }
+      });
+      return merged;
+    }
+
+    async function fetchAndSyncProducts({ isBackgroundPoll = false } = {}) {
+      if (isFetchingProducts) return;
+      isFetchingProducts = true;
+
+      try {
+        const cacheBusterUrl = `${STORE_CONFIG.dataSourceUrl}?t=${Date.now()}`;
+        const response = await fetch(cacheBusterUrl, {
+          cache: 'no-store',
+          headers: {
+            'Cache-Control': 'no-cache',
+            Pragma: 'no-cache',
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const payload = await response.json();
+        const rawList = Array.isArray(payload)
+          ? payload
+          : Array.isArray(payload?.products)
+          ? payload.products
+          : null;
+
+        if (!rawList || rawList.length === 0) return;
+
+        const normalizedList = rawList.map((item, idx) => normalizeProductItem(item, idx));
+        const nextSnapshot = JSON.stringify(normalizedList);
+
+        if (nextSnapshot === lastProductsSnapshot) {
+          return;
+        }
+
+        lastProductsSnapshot = nextSnapshot;
+        productsData = normalizedList;
+
+        const nextCategories = computeCategories(productsData);
+        const nextCategoriesSnapshot = JSON.stringify(nextCategories);
+        if (nextCategoriesSnapshot !== lastCategoriesSnapshot) {
+          lastCategoriesSnapshot = nextCategoriesSnapshot;
+          categoriesList = nextCategories;
+          if (!categoriesList.includes(catalogState.selectedCategory)) {
+            catalogState.selectedCategory = 'Semua';
+          }
+          renderCategoryPills();
+        }
+
+        renderCatalog({ isBackgroundPoll });
+      } catch (_error) {
+        // Menggunakan DEFAULT_PRODUCTS apabila data.json tidak tersedia di lingkungan preview
+      } finally {
+        isFetchingProducts = false;
+      }
+    }
+
+    function startAutoDataPolling() {
+      window.setInterval(() => {
+        fetchAndSyncProducts({ isBackgroundPoll: true });
+      }, STORE_CONFIG.pollIntervalMs);
+    }
+
+    /**
+     * =========================================================================
+     * 2. MOTION LIBRARY LOADER (WITH SAFE FALLBACK)
+     * =========================================================================
+     */
+    let motionApi = null;
+    try {
+      motionApi = await import('https://cdn.jsdelivr.net/npm/motion@11.13.5/+esm');
+    } catch (err) {
+      console.warn('Motion CDN tidak tersedia, menggunakan transisi CSS standar.', err);
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /**
+     * =========================================================================
+     * 3. IPHONE DYNAMIC ISLAND FLOATING HEADER ON SCROLL (> 90px)
+     * =========================================================================
+     */
+    function initPopupHeaderOnScroll() {
+      const headerEl = document.getElementById('site-header');
+      const spacerEl = document.getElementById('header-spacer');
+      if (!headerEl || !spacerEl) return;
+
+      let isPopupActive = false;
+      const POPUP_THRESHOLD = 90;
+
+      function updateHeaderMode() {
+        const shouldPopup = window.scrollY > POPUP_THRESHOLD;
+        if (shouldPopup === isPopupActive) return;
+
+        isPopupActive = shouldPopup;
+        if (shouldPopup) {
+          spacerEl.style.height = `${headerEl.offsetHeight}px`;
+          headerEl.classList.add('is-popup');
+        } else {
+          headerEl.classList.remove('is-popup');
+          spacerEl.style.height = '0px';
+        }
+      }
+
+      window.addEventListener('scroll', updateHeaderMode, { passive: true });
+      window.addEventListener('resize', () => {
+        if (isPopupActive) {
+          spacerEl.style.height = `${headerEl.offsetHeight}px`;
+        }
+      });
+
+      updateHeaderMode();
+    }
+
+    /**
+     * =========================================================================
+     * 3B. SMOOTH ZERO-LAYOUT-SHIFT TYPEWRITER EFFECT ON HERO HEADING
+     * =========================================================================
+     */
+    function initSmoothTypewriter() {
+      const line1El = document.getElementById('tw-line-1');
+      const line2El = document.getElementById('tw-line-2');
+      const caret1El = document.getElementById('tw-caret-1');
+      const caret2El = document.getElementById('tw-caret-2');
+
+      if (!line1El || !line2El || !caret1El || !caret2El) return;
+
+      const LINE_1_TEXT = 'Upgrade Your';
+      const LINE_2_TEXT = 'Trading Experience';
+
+      if (prefersReducedMotion) {
+        line1El.textContent = LINE_1_TEXT;
+        line2El.textContent = LINE_2_TEXT;
+        caret1El.classList.add('hidden');
+        caret2El.classList.remove('hidden');
+        return;
+      }
+
+      line1El.innerHTML = '';
+      line2El.innerHTML = '';
+
+      function appendSmoothChar(targetContainer, char) {
+        const span = document.createElement('span');
+        span.className = 'tw-char';
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        targetContainer.appendChild(span);
+      }
+
+      function typeLine(text, container, onComplete) {
+        let index = 0;
+
+        function step() {
+          if (index < text.length) {
+            const currentChar = text[index];
+            appendSmoothChar(container, currentChar);
+            index += 1;
+
+            const baseDelay = currentChar === ' ' ? 65 : 44;
+            const naturalJitter = Math.random() * 24;
+            window.setTimeout(step, baseDelay + naturalJitter);
+          } else if (typeof onComplete === 'function') {
+            onComplete();
+          }
+        }
+
+        step();
+      }
+
+      window.setTimeout(() => {
+        typeLine(LINE_1_TEXT, line1El, () => {
+          window.setTimeout(() => {
+            caret1El.classList.add('hidden');
+            caret2El.classList.remove('hidden');
+
+            typeLine(LINE_2_TEXT, line2El, () => {
+              caret2El.classList.add('is-idle');
+            });
+          }, 140);
+        });
+      }, 220);
+    }
+
+    /**
+     * =========================================================================
+     * 4. PURE BORDERLESS NEURAL NETWORK ANIMATION: 3 HUBS -> 60 FIBERS -> BINARY
+     * =========================================================================
+     */
+    function initNeuralNetworkCanvas() {
+      const canvas = document.getElementById('neural-network-canvas');
+      const container = document.getElementById('nn-canvas-container');
+
+      if (!canvas || !container) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const SOURCE_STYLES = [
+        {
+          yRatio: 0.24,
+          bits: '001000001101101000',
+          strokeRgba: 'rgba(23, 54, 245, 0.30)',
+          activeRgba: 'rgba(23, 54, 245, 0.88)',
+          coreColor: '#1736F5',
+          sparkTail: 'rgba(23, 54, 245, 0)',
+          sparkMid: 'rgba(59, 130, 246, 0.92)',
+          sparkHead: 'rgba(147, 197, 253, 0.95)',
+        },
+        {
+          yRatio: 0.50,
+          bits: '100010001100000001',
+          strokeRgba: 'rgba(2, 132, 199, 0.30)',
+          activeRgba: 'rgba(14, 165, 233, 0.88)',
+          coreColor: '#0284C7',
+          sparkTail: 'rgba(2, 132, 199, 0)',
+          sparkMid: 'rgba(14, 165, 233, 0.92)',
+          sparkHead: 'rgba(125, 211, 252, 0.95)',
+        },
+        {
+          yRatio: 0.76,
+          bits: '101001000010100010',
+          strokeRgba: 'rgba(245, 158, 11, 0.36)',
+          activeRgba: 'rgba(255, 199, 9, 0.95)',
+          coreColor: '#F59E0B',
+          sparkTail: 'rgba(245, 158, 11, 0)',
+          sparkMid: 'rgba(255, 199, 9, 0.95)',
+          sparkHead: 'rgba(253, 224, 71, 0.98)',
+        },
+      ];
+
+      const FILAMENTS_PER_SOURCE = 20;
+      const TERMINAL_NODE_COUNT = 30;
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let hubs = [];
+      let terminalNodes = [];
+      let filaments = [];
+      let lightWaves = [];
+      let matrixCells = [];
+      let matrixCols = 0;
+      const matrixRows = 18;
+
+      const pointer = { x: -9999, y: -9999, active: false };
+      let lastMatrixFlip = 0;
+      let lastAutoSpawn = 0;
+
+      function evaluateCubicBezier(p0, p1, p2, p3, t) {
+        const u = 1 - t;
+        const tt = t * t;
+        const uu = u * u;
+        const uuu = uu * u;
+        const ttt = tt * t;
+
+        return {
+          x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+          y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y,
+        };
+      }
+
+      function buildFiberTopology() {
+        const rect = container.getBoundingClientRect();
+        width = Math.max(280, rect.width);
+        height = Math.max(240, rect.height);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const isCompact = width < 430;
+        const stemStartX = isCompact ? 8 : 12;
+        const hubX = isCompact ? width * 0.23 : width * 0.24;
+        const terminalX = isCompact ? width * 0.62 : width * 0.60;
+        const padY = 16;
+        const usableH = height - padY * 2;
+
+        hubs = SOURCE_STYLES.map((style, idx) => ({
+          id: idx,
+          stemStartX,
+          x: hubX,
+          y: padY + usableH * style.yRatio,
+          style,
+          energy: 0.35,
+          bitOffset: idx * 3.7,
+        }));
+
+        terminalNodes = [];
+        for (let i = 0; i < TERMINAL_NODE_COUNT; i++) {
+          const ratio = TERMINAL_NODE_COUNT > 1 ? i / (TERMINAL_NODE_COUNT - 1) : 0.5;
+          terminalNodes.push({
+            index: i,
+            x: terminalX,
+            y: padY + ratio * usableH,
+            glow: 0,
+            color: i % 3 === 0 ? '#1736F5' : i % 3 === 1 ? '#0284C7' : '#F59E0B',
+          });
+        }
+
+        filaments = [];
+        hubs.forEach((hub, hIdx) => {
+          for (let f = 0; f < FILAMENTS_PER_SOURCE; f++) {
+            const norm = f / (FILAMENTS_PER_SOURCE - 1);
+            const targetRatio = Math.min(
+              1,
+              Math.max(0, norm * 0.94 + hIdx * 0.03)
+            );
+            const targetIdx = Math.min(
+              TERMINAL_NODE_COUNT - 1,
+              Math.round(targetRatio * (TERMINAL_NODE_COUNT - 1))
+            );
+            const targetNode = terminalNodes[targetIdx];
+
+            const spanX = terminalX - hubX;
+            const c1x = hubX + spanX * (0.44 + (f % 5) * 0.015);
+            const c2x = hubX + spanX * (0.56 - (f % 4) * 0.015);
+
+            filaments.push({
+              id: hIdx * FILAMENTS_PER_SOURCE + f,
+              hub,
+              targetNode,
+              p0: { x: hub.x, y: hub.y },
+              p1Base: { x: c1x, y: hub.y + (norm - 0.5) * 14 },
+              p2Base: { x: c2x, y: targetNode.y },
+              p3: { x: targetNode.x, y: targetNode.y },
+              liveP1: { x: c1x, y: hub.y },
+              liveP2: { x: c2x, y: targetNode.y },
+              phase: f * 0.34 + hIdx * 1.45,
+              waveAmp: 3.4 + (f % 4) * 1.15,
+              thickness: 0.78 + (f % 3) * 0.1,
+              highlight: 0,
+            });
+          }
+        });
+
+        const matrixStartX = terminalX + (isCompact ? 10 : 14);
+        const matrixEndX = width - 8;
+        const cellW = isCompact ? 8.5 : 9.5;
+        const cellH = usableH / matrixRows;
+        matrixCols = Math.max(8, Math.floor((matrixEndX - matrixStartX) / cellW));
+
+        matrixCells = [];
+        for (let r = 0; r < matrixRows; r++) {
+          const rowY = padY + cellH * (r + 0.5);
+          const nearestTerm =
+            terminalNodes[
+              Math.min(
+                TERMINAL_NODE_COUNT - 1,
+                Math.round((r / Math.max(1, matrixRows - 1)) * (TERMINAL_NODE_COUNT - 1))
+              )
+            ];
+
+          for (let c = 0; c < matrixCols; c++) {
+            const colX = matrixStartX + c * cellW + cellW * 0.5;
+            const colorGroup = (r + c) % 3;
+            matrixCells.push({
+              x: colX,
+              y: rowY,
+              col: c,
+              row: r,
+              bit: Math.random() > 0.5 ? '1' : '0',
+              baseAlpha: Math.max(0.16, 0.56 - (c / matrixCols) * 0.36),
+              flash: 0,
+              color:
+                colorGroup === 0
+                  ? '#1736F5'
+                  : colorGroup === 1
+                  ? '#0284C7'
+                  : '#D97706',
+              linkedTerminal: nearestTerm,
+            });
+          }
+        }
+
+        if (lightWaves.length === 0 && filaments.length > 0) {
+          for (let i = 0; i < 36; i++) {
+            const randomFilament = filaments[i % filaments.length];
+            lightWaves.push({
+              filament: randomFilament,
+              t: Math.random(),
+              speed: 0.0055 + Math.random() * 0.0065,
+              tailLen: 0.22 + Math.random() * 0.14,
+            });
+          }
+        }
+      }
+
+      function spawnLightWaveOnFilament(filament, speedBoost = 1) {
+        if (!filament) return;
+        if (lightWaves.length > 68) {
+          lightWaves.shift();
+        }
+        filament.hub.energy = 1;
+        lightWaves.push({
+          filament,
+          t: 0,
+          speed: (0.006 + Math.random() * 0.0055) * speedBoost,
+          tailLen: 0.24 + Math.random() * 0.12,
+        });
+      }
+
+      function stimulateNearbyFilaments(px, py) {
+        let stimulated = 0;
+        for (let i = 0; i < filaments.length; i++) {
+          const fil = filaments[i];
+          const mid = evaluateCubicBezier(fil.p0, fil.p1Base, fil.p2Base, fil.p3, 0.45);
+          const dMid = Math.hypot(mid.x - px, mid.y - py);
+          const dHub = Math.hypot(fil.hub.x - px, fil.hub.y - py);
+
+          if (dMid < 46 || dHub < 40) {
+            fil.highlight = 1;
+            if (stimulated < 4 && Math.random() < 0.35) {
+              spawnLightWaveOnFilament(fil, 1.35);
+              stimulated++;
+            }
+          }
+        }
+      }
+
+      canvas.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = canvas.getBoundingClientRect();
+          pointer.x = e.clientX - rect.left;
+          pointer.y = e.clientY - rect.top;
+          pointer.active = true;
+          if (!prefersReducedMotion) {
+            stimulateNearbyFilaments(pointer.x, pointer.y);
+          }
+        },
+        { passive: true }
+      );
+
+      canvas.addEventListener(
+        'pointerdown',
+        (e) => {
+          const rect = canvas.getBoundingClientRect();
+          const px = e.clientX - rect.left;
+          const py = e.clientY - rect.top;
+          if (!prefersReducedMotion) {
+            stimulateNearbyFilaments(px, py);
+          }
+        },
+        { passive: true }
+      );
+
+      canvas.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      });
+
+      function drawFrame(now, isReducedStatic = false) {
+        ctx.clearRect(0, 0, width, height);
+        const timeSec = now * 0.001;
+
+        if (!isReducedStatic) {
+          if (now - lastAutoSpawn > 135 && lightWaves.length < 44) {
+            lastAutoSpawn = now;
+            const chosen = filaments[Math.floor(Math.random() * filaments.length)];
+            spawnLightWaveOnFilament(chosen, 1);
+          }
+
+          if (now - lastMatrixFlip > 175) {
+            lastMatrixFlip = now;
+            for (let k = 0; k < 14; k++) {
+              const cell = matrixCells[Math.floor(Math.random() * matrixCells.length)];
+              if (cell) {
+                cell.bit = cell.bit === '1' ? '0' : '1';
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < filaments.length; i++) {
+          const fil = filaments[i];
+          fil.highlight *= 0.93;
+
+          const waveOffset = isReducedStatic
+            ? 0
+            : Math.sin(timeSec * 1.85 + fil.phase) * fil.waveAmp;
+
+          fil.liveP1 = {
+            x: fil.p1Base.x,
+            y: fil.p1Base.y + waveOffset * 0.45,
+          };
+          fil.liveP2 = {
+            x: fil.p2Base.x,
+            y: fil.p2Base.y + waveOffset,
+          };
+
+          ctx.beginPath();
+          ctx.moveTo(fil.p0.x, fil.p0.y);
+          ctx.bezierCurveTo(
+            fil.liveP1.x,
+            fil.liveP1.y,
+            fil.liveP2.x,
+            fil.liveP2.y,
+            fil.p3.x,
+            fil.p3.y
+          );
+
+          ctx.lineWidth = fil.thickness + fil.highlight * 0.65;
+          ctx.strokeStyle =
+            fil.highlight > 0.15 ? fil.hub.style.activeRgba : fil.hub.style.strokeRgba;
+          ctx.stroke();
+        }
+
+        if (!isReducedStatic) {
+          ctx.save();
+          ctx.lineCap = 'round';
+
+          for (let i = lightWaves.length - 1; i >= 0; i--) {
+            const p = lightWaves[i];
+            p.t += p.speed;
+
+            if (p.t >= 1) {
+              const term = p.filament.targetNode;
+              term.glow = 1;
+
+              for (let m = 0; m < matrixCells.length; m++) {
+                const cell = matrixCells[m];
+                if (cell.linkedTerminal === term && cell.col < 7) {
+                  cell.flash = Math.max(cell.flash, 1 - cell.col * 0.12);
+                  if (Math.random() < 0.45) {
+                    cell.bit = cell.bit === '1' ? '0' : '1';
+                  }
+                }
+              }
+
+              p.t = 0;
+              p.filament = filaments[Math.floor(Math.random() * filaments.length)];
+              p.filament.hub.energy = Math.min(1, p.filament.hub.energy + 0.35);
+              continue;
+            }
+
+            const fil = p.filament;
+            const headPt = evaluateCubicBezier(fil.p0, fil.liveP1, fil.liveP2, fil.p3, p.t);
+            const midT = Math.max(0, p.t - p.tailLen * 0.45);
+            const midPt = evaluateCubicBezier(fil.p0, fil.liveP1, fil.liveP2, fil.p3, midT);
+            const tailT = Math.max(0, p.t - p.tailLen);
+            const tailPt = evaluateCubicBezier(fil.p0, fil.liveP1, fil.liveP2, fil.p3, tailT);
+
+            const streakGrad = ctx.createLinearGradient(
+              tailPt.x,
+              tailPt.y,
+              headPt.x,
+              headPt.y
+            );
+            streakGrad.addColorStop(0, fil.hub.style.sparkTail);
+            streakGrad.addColorStop(0.65, fil.hub.style.sparkMid);
+            streakGrad.addColorStop(1, fil.hub.style.sparkHead);
+
+            ctx.beginPath();
+            ctx.moveTo(tailPt.x, tailPt.y);
+            ctx.quadraticCurveTo(midPt.x, midPt.y, headPt.x, headPt.y);
+            ctx.lineWidth = 3.2;
+            ctx.globalAlpha = 0.28;
+            ctx.strokeStyle = streakGrad;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(tailPt.x, tailPt.y);
+            ctx.quadraticCurveTo(midPt.x, midPt.y, headPt.x, headPt.y);
+            ctx.lineWidth = 1.45;
+            ctx.globalAlpha = 0.95;
+            ctx.strokeStyle = streakGrad;
+            ctx.stroke();
+          }
+
+          ctx.restore();
+        }
+
+        hubs.forEach((hub) => {
+          hub.energy = Math.max(0.35, hub.energy * 0.94);
+
+          const stemGrad = ctx.createLinearGradient(hub.stemStartX, hub.y, hub.x, hub.y);
+          stemGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          stemGrad.addColorStop(0.45, hub.style.activeRgba);
+          stemGrad.addColorStop(1, hub.style.coreColor);
+
+          ctx.beginPath();
+          ctx.moveTo(hub.stemStartX, hub.y);
+          ctx.lineTo(hub.x, hub.y);
+          ctx.lineWidth = 1.75;
+          ctx.strokeStyle = stemGrad;
+          ctx.stroke();
+
+          const stemWidth = hub.x - hub.stemStartX - 10;
+          if (stemWidth > 26) {
+            ctx.font = '700 8px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+
+            const bitCount = Math.min(hub.style.bits.length, Math.floor(stemWidth / 6.2));
+            const shift = isReducedStatic ? 0 : Math.floor(timeSec * 6 + hub.bitOffset);
+
+            for (let b = 0; b < bitCount; b++) {
+              const char = hub.style.bits[(b + shift) % hub.style.bits.length];
+              const bx = hub.stemStartX + 6 + (b / Math.max(1, bitCount - 1)) * (stemWidth - 6);
+              const fade = 0.25 + (b / Math.max(1, bitCount - 1)) * 0.65;
+              ctx.fillStyle = hub.style.coreColor;
+              ctx.globalAlpha = fade;
+              ctx.fillText(char, bx, hub.y - 3.5);
+            }
+            ctx.globalAlpha = 1;
+          }
+
+          const hubRadius = 15 + hub.energy * 6;
+          const hubHalo = ctx.createRadialGradient(hub.x, hub.y, 0.5, hub.x, hub.y, hubRadius);
+          hubHalo.addColorStop(0, hub.style.activeRgba);
+          hubHalo.addColorStop(0.5, hub.style.strokeRgba);
+          hubHalo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+          ctx.beginPath();
+          ctx.arc(hub.x, hub.y, hubRadius, 0, Math.PI * 2);
+          ctx.fillStyle = hubHalo;
+          ctx.fill();
+        });
+
+        ctx.font = '700 8.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        for (let i = 0; i < matrixCells.length; i++) {
+          const cell = matrixCells[i];
+          cell.flash *= 0.91;
+
+          const alpha = Math.min(0.95, cell.baseAlpha + cell.flash * 0.65);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = cell.flash > 0.35 ? '#1736F5' : cell.color;
+          ctx.fillText(cell.bit, cell.x, cell.y);
+        }
+        ctx.globalAlpha = 1;
+
+        if (!isReducedStatic) {
+          requestAnimationFrame((ts) => drawFrame(ts, false));
+        }
+      }
+
+      buildFiberTopology();
+
+      if (prefersReducedMotion) {
+        drawFrame(performance.now(), true);
+      } else {
+        requestAnimationFrame((ts) => drawFrame(ts, false));
+      }
+
+      if (typeof ResizeObserver === 'function') {
+        const ro = new ResizeObserver(() => {
+          buildFiberTopology();
+          if (prefersReducedMotion) drawFrame(performance.now(), true);
+        });
+        ro.observe(container);
+      } else {
+        window.addEventListener('resize', () => {
+          buildFiberTopology();
+          if (prefersReducedMotion) drawFrame(performance.now(), true);
+        });
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. LENIS SMOOTH SCROLL CONTROLLER
+     * =========================================================================
+     */
+    let lenisInstance = null;
+
+    function initLenisSmoothScroll() {
+      if (prefersReducedMotion || typeof window.Lenis !== 'function') {
+        return null;
+      }
+
+      const lenis = new window.Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.5,
+      });
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      return lenis;
+    }
+
+    function scrollToSection(targetSelector) {
+      const targetEl = document.querySelector(targetSelector);
+      if (!targetEl) return;
+
+      const navbarHeight = (document.getElementById('site-header')?.offsetHeight || 70) + 18;
+
+      if (lenisInstance) {
+        lenisInstance.scrollTo(targetEl, {
+          offset: -navbarHeight,
+          duration: 1.1,
+        });
+      } else {
+        const y = targetEl.getBoundingClientRect().top + window.scrollY - navbarHeight;
+        window.scrollTo({
+          top: y,
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        });
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 6. STATE, FORMATTER, FALLBACK SVG & iOS PRODUCT POPUP CARD CONTROLLER
+     * =========================================================================
+     */
+    const catalogState = {
+      searchQuery: '',
+      selectedCategory: 'Semua',
+      sortBy: 'default',
+    };
+
+    function formatRupiah(amount) {
+      return 'Rp ' + Number(amount).toLocaleString('id-ID');
+    }
+
+    function buildFallbackSvgDataUri(product) {
+      const shortTitle =
+        product.name.length > 24 ? product.name.slice(0, 22) + '...' : product.name;
+      const safeName = shortTitle
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      const safeCat = product.category.toUpperCase().replace(/&/g, '&amp;');
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#EDF2FF"/>
+            </linearGradient>
+            <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+              <stop offset="0%" stop-color="#1736F5" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="600" height="600" fill="url(#bg)"/>
+          <rect width="600" height="600" fill="url(#glow)"/>
+          <g stroke="rgba(23,54,245,0.12)" stroke-width="1">
+            <line x1="0" y1="150" x2="600" y2="150"/>
+            <line x1="0" y1="300" x2="600" y2="300"/>
+            <line x1="0" y1="450" x2="600" y2="450"/>
+            <line x1="150" y1="0" x2="150" y2="600"/>
+            <line x1="300" y1="0" x2="300" y2="600"/>
+            <line x1="450" y1="0" x2="450" y2="600"/>
+          </g>
+          <polygon points="300,110 415,176 415,308 300,374 185,308 185,176" fill="#FFFFFF" stroke="#1736F5" stroke-width="3.5"/>
+          <path d="M168 286 L232 252 L282 272 L344 202 L432 222" fill="none" stroke="#FFC709" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="344" cy="202" r="9" fill="#1736F5" stroke="#FFC709" stroke-width="3.5"/>
+          <text x="300" y="452" text-anchor="middle" fill="#0B1D6E" font-family="sans-serif" font-weight="800" font-size="25">${safeName}</text>
+          <text x="300" y="490" text-anchor="middle" fill="#1736F5" font-family="monospace" font-weight="700" font-size="16" letter-spacing="3">${safeCat}</text>
+        </svg>
+      `.trim();
+
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    /* iOS Quick-View PopUp Card Controller */
+    let activeModalProductId = null;
+
+    window.openIosProductPopUp = function (event, productId) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+
+      const product = productsData.find((p) => p.id === productId);
+      const modalEl = document.getElementById('ios-product-modal');
+      const backdropEl = document.getElementById('ios-modal-backdrop');
+      const cardEl = document.getElementById('ios-modal-card');
+      const imgEl = document.getElementById('ios-modal-img');
+      const catEl = document.getElementById('ios-modal-category');
+      const titleEl = document.getElementById('ios-modal-title');
+      const priceEl = document.getElementById('ios-modal-price');
+      const shopeeEl = document.getElementById('ios-modal-shopee-link');
+
+      if (!product || !modalEl || !backdropEl || !cardEl) return;
+
+      activeModalProductId = product.id;
+      if (imgEl) {
+        imgEl.src = product.image ? product.image : buildFallbackSvgDataUri(product);
+        imgEl.alt = `${product.name} - ${product.category}`;
+      }
+      if (catEl) catEl.textContent = product.category;
+      if (titleEl) titleEl.textContent = product.name;
+      if (priceEl) priceEl.textContent = formatRupiah(product.price);
+      if (shopeeEl) shopeeEl.href = product.shopeeUrl;
+
+      modalEl.classList.remove('hidden');
+      if (lenisInstance) lenisInstance.stop();
+
+      if (motionApi && !prefersReducedMotion) {
+        motionApi.animate(backdropEl, { opacity: [0, 1] }, { duration: 0.24 });
+        motionApi.animate(
+          cardEl,
+          { opacity: [0, 1], y: [28, 0], scale: [0.94, 1] },
+          { duration: 0.34, easing: [0.22, 1, 0.36, 1] }
+        );
+      } else {
+        backdropEl.style.opacity = '1';
+        cardEl.style.opacity = '1';
+        cardEl.style.transform = 'translateY(0) scale(1)';
+      }
+    };
+
+    function closeIosProductPopUp() {
+      const modalEl = document.getElementById('ios-product-modal');
+      const backdropEl = document.getElementById('ios-modal-backdrop');
+      const cardEl = document.getElementById('ios-modal-card');
+      if (!modalEl || modalEl.classList.contains('hidden')) return;
+
+      activeModalProductId = null;
+
+      if (motionApi && !prefersReducedMotion && backdropEl && cardEl) {
+        motionApi.animate(backdropEl, { opacity: [1, 0] }, { duration: 0.2 });
+        motionApi
+          .animate(
+            cardEl,
+            { opacity: [1, 0], y: [0, 20], scale: [1, 0.95] },
+            { duration: 0.22, easing: [0.22, 1, 0.36, 1] }
+          )
+          .finished.then(() => {
+            modalEl.classList.add('hidden');
+            if (lenisInstance) lenisInstance.start();
+          });
+      } else {
+        modalEl.classList.add('hidden');
+        if (lenisInstance) lenisInstance.start();
+      }
+    }
+
+    function initIosProductModal() {
+      const backdropEl = document.getElementById('ios-modal-backdrop');
+      const closeBtn = document.getElementById('ios-modal-close-btn');
+      const cancelBtn = document.getElementById('ios-modal-cancel-btn');
+
+      if (backdropEl) backdropEl.addEventListener('click', closeIosProductPopUp);
+      if (closeBtn) closeBtn.addEventListener('click', closeIosProductPopUp);
+      if (cancelBtn) cancelBtn.addEventListener('click', closeIosProductPopUp);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && activeModalProductId) {
+          closeIosProductPopUp();
+        }
+      });
+    }
+
+    window.handleProductImageLoad = function (imgEl) {
+      if (!imgEl) return;
+      imgEl.dataset.loaded = 'true';
+      imgEl.classList.remove('opacity-0');
+      imgEl.classList.add('opacity-100');
+
+      const skeletonEl = imgEl.parentElement?.querySelector('.js-img-skeleton');
+      if (skeletonEl) {
+        skeletonEl.classList.add('opacity-0', 'pointer-events-none');
+        window.setTimeout(() => {
+          if (imgEl.dataset.loaded === 'true') {
+            skeletonEl.classList.add('hidden');
+          }
+        }, 320);
+      }
+    };
+
+    window.handleProductImageError = function (imgEl, productId) {
+      if (imgEl.dataset.fallbackApplied === 'true') {
+        window.handleProductImageLoad(imgEl);
+        return;
+      }
+      imgEl.dataset.fallbackApplied = 'true';
+      const product = productsData.find((p) => p.id === productId);
+      if (product) {
+        imgEl.src = buildFallbackSvgDataUri(product);
+      } else {
+        window.handleProductImageLoad(imgEl);
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 7. CATALOG RENDERING ENGINE (ZERO-FLICKER IN-PLACE DOM RECONCILIATION)
+     * =========================================================================
+     */
+    function renderCategoryPills() {
+      const container = document.getElementById('category-filters');
+      if (!container) return;
+
+      container.innerHTML = categoriesList
+        .map((cat) => {
+          const isActive = catalogState.selectedCategory === cat;
+          const activeClasses = isActive
+            ? 'bg-gradient-to-b from-[#2443FF] to-[#1736F5] text-[#FFFFFF] border-[#1736F5] shadow-[inset_0_1px_0_rgba(255,255,255,0.38),0_6px_16px_rgba(23,54,245,0.25)] font-bold'
+            : 'bg-[#F5F8FF]/90 text-[#0B1D6E] border-[#DBEAFE] hover:bg-[#FFFFFF] hover:border-[#1736F5]/50 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] font-semibold';
+
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-category="${cat}"
+              class="category-pill shrink-0 min-h-[40px] px-4 py-2 rounded-full border text-xs sm:text-sm transition-all duration-200 active:scale-[0.94] cursor-pointer ${activeClasses}"
+            >
+              ${cat}
+            </button>
+          `;
+        })
+        .join('');
+
+      container.querySelectorAll('.category-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          catalogState.selectedCategory = btn.dataset.category;
+          renderCategoryPills();
+          renderCatalog();
+        });
+      });
+    }
+
+    function getFilteredAndSortedProducts() {
+      const query = catalogState.searchQuery.trim().toLowerCase();
+
+      const filtered = productsData.filter((item) => {
+        const matchesCategory =
+          catalogState.selectedCategory === 'Semua' ||
+          item.category === catalogState.selectedCategory;
+        const matchesQuery =
+          !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return matchesCategory && matchesQuery;
+      });
+
+      if (catalogState.sortBy === 'price-asc') {
+        return [...filtered].sort((a, b) => a.price - b.price);
+      }
+      if (catalogState.sortBy === 'price-desc') {
+        return [...filtered].sort((a, b) => b.price - a.price);
+      }
+      if (catalogState.sortBy === 'name-asc') {
+        return [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'id'));
+      }
+      return filtered;
+    }
+
+    function createProductCardElement(product) {
+      const articleEl = document.createElement('article');
+      articleEl.className = 'group product-card-item';
+      articleEl.dataset.productId = product.id;
+
+      const resolvedImgSrc = product.image ? product.image : buildFallbackSvgDataUri(product);
+
+      articleEl.innerHTML = `
+        <a
+          href="${product.shopeeUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Lihat produk ${product.name} di Shopee YanaMiku"
+          class="js-product-link product-card ios-product-card overflow-hidden flex flex-col h-full focus:outline-none focus:ring-2 focus:ring-[#1736F5]/50"
+        >
+          <!-- Concentric iPhone-Style Inset Image Frame (100% Clean, Tanpa Badge/Overlay Penutup) -->
+          <div class="p-2.5 pb-0 sm:p-3 sm:pb-0">
+            <div class="ios-image-frame relative w-full aspect-square bg-[#F5F8FF] overflow-hidden ring-1 ring-[#0B1D6E]/[0.05]">
+              <!-- Skeleton Loading Overlay (Tampil hingga gambar terunduh penuh) -->
+              <div
+                class="js-img-skeleton absolute inset-0 z-10 bg-gradient-to-br from-[#EDF2FF] via-[#F5F8FF] to-[#DBEAFE] flex flex-col items-center justify-center gap-2.5 transition-opacity duration-300"
+                aria-hidden="true"
+              >
+                <div class="skeleton-shimmer-bar"></div>
+                <div class="w-11 h-11 rounded-[15px] bg-[#FFFFFF]/85 border border-[#DBEAFE] flex items-center justify-center shadow-sm animate-pulse">
+                  <svg class="w-5 h-5 text-[#1736F5]/60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="3"></rect>
+                    <circle cx="9" cy="9" r="2"></circle>
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path>
+                  </svg>
+                </div>
+                <div class="w-20 h-2 rounded-full bg-[#1736F5]/12 animate-pulse"></div>
+              </div>
+
+              <img
+                src="${resolvedImgSrc}"
+                alt="${product.name} - ${product.category}"
+                loading="lazy"
+                decoding="async"
+                onload="handleProductImageLoad(this)"
+                onerror="handleProductImageError(this, '${product.id}')"
+                class="js-product-img w-full h-full object-cover object-center opacity-0 transition-all duration-500 ease-out group-hover:scale-[1.04]"
+              />
+            </div>
+          </div>
+
+          <!-- iOS Clean Card Body: Category Eyebrow, Title, Price + iOS Quick-PopUp Trigger & Pill Action -->
+          <div class="px-3.5 pt-3 pb-3.5 sm:px-4 sm:pt-3.5 sm:pb-4 flex flex-col flex-grow justify-between gap-3">
+            <div class="space-y-1">
+              <!-- iOS Eyebrow Category Label -->
+              <p class="js-product-cat text-[10px] sm:text-[11px] font-semibold tracking-[0.03em] text-[#1736F5] truncate">
+                ${product.category}
+              </p>
+
+              <!-- Product Title -->
+              <h3 class="js-product-name font-display font-bold text-[14px] sm:text-[16px] lg:text-[17px] leading-[1.3] tracking-[-0.015em] text-[#0B1D6E] group-hover:text-[#1736F5] transition-colors line-clamp-2">
+                ${product.name}
+              </h3>
+            </div>
+
+            <!-- Hairline Divider + Rupiah Price + iOS Quick-PopUp Info Button & iOS Pill CTA -->
+            <div class="pt-2.5 border-t border-[#DBEAFE]/70 space-y-2.5">
+              <div class="flex items-center justify-between gap-1.5">
+                <span class="js-product-price font-mono font-extrabold text-[14px] sm:text-[17px] tracking-[-0.02em] text-[#0B1D6E]">
+                  ${formatRupiah(product.price)}
+                </span>
+
+                <button
+                  type="button"
+                  onclick="openIosProductPopUp(event, '${product.id}')"
+                  aria-label="Pratinjau cepat ${product.name}"
+                  title="Detail Cepat"
+                  class="js-quick-popup-btn w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EDF2FF]/90 hover:bg-[#1736F5] text-[#1736F5] hover:text-[#FFFFFF] border border-[#DBEAFE] flex items-center justify-center shrink-0 active:scale-90 transition-all cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </button>
+              </div>
+
+              <span class="w-full min-h-[38px] sm:min-h-[42px] px-4 py-2 rounded-full bg-gradient-to-b from-[#FFD12E] to-[#FFC709] group-hover:from-[#FFC709] group-hover:to-[#E5B000] border border-[#E5B000]/80 text-xs sm:text-[13px] font-extrabold tracking-[-0.01em] text-[#0B1D6E] flex items-center justify-center gap-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_4px_12px_rgba(255,199,9,0.28)] group-hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.7),0_6px_16px_rgba(255,199,9,0.38)] transition-all">
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0B1D6E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                  <path d="M3 6h18"></path>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span>Lihat Produk</span>
+              </span>
+            </div>
+          </div>
+        </a>
+      `;
+
+      const imgEl = articleEl.querySelector('.js-product-img');
+      if (imgEl) {
+        imgEl.dataset.rawSrc = product.image;
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          window.handleProductImageLoad(imgEl);
+        }
+      }
+
+      return articleEl;
+    }
+
+    function patchProductCardElement(articleEl, product) {
+      const linkEl = articleEl.querySelector('.js-product-link');
+      if (linkEl) {
+        if (linkEl.getAttribute('href') !== product.shopeeUrl) {
+          linkEl.setAttribute('href', product.shopeeUrl);
+        }
+        const nextAria = `Lihat produk ${product.name} di Shopee YanaMiku`;
+        if (linkEl.getAttribute('aria-label') !== nextAria) {
+          linkEl.setAttribute('aria-label', nextAria);
+        }
+      }
+
+      const quickBtn = articleEl.querySelector('.js-quick-popup-btn');
+      if (quickBtn) {
+        quickBtn.setAttribute('aria-label', `Pratinjau cepat ${product.name}`);
+      }
+
+      const imgEl = articleEl.querySelector('.js-product-img');
+      if (imgEl) {
+        if (imgEl.dataset.rawSrc !== product.image) {
+          delete imgEl.dataset.fallbackApplied;
+          delete imgEl.dataset.loaded;
+          imgEl.dataset.rawSrc = product.image;
+
+          imgEl.classList.remove('opacity-100');
+          imgEl.classList.add('opacity-0');
+          const skeletonEl = imgEl.parentElement?.querySelector('.js-img-skeleton');
+          if (skeletonEl) {
+            skeletonEl.classList.remove('hidden', 'opacity-0', 'pointer-events-none');
+          }
+
+          imgEl.src = product.image ? product.image : buildFallbackSvgDataUri(product);
+          if (imgEl.complete && imgEl.naturalWidth > 0) {
+            window.handleProductImageLoad(imgEl);
+          }
+        }
+        const nextAlt = `${product.name} - ${product.category}`;
+        if (imgEl.alt !== nextAlt) {
+          imgEl.alt = nextAlt;
+        }
+      }
+
+      const catEl = articleEl.querySelector('.js-product-cat');
+      if (catEl && catEl.textContent.trim() !== product.category) {
+        catEl.textContent = product.category;
+      }
+
+      const nameEl = articleEl.querySelector('.js-product-name');
+      if (nameEl && nameEl.textContent.trim() !== product.name) {
+        nameEl.textContent = product.name;
+      }
+
+      const priceEl = articleEl.querySelector('.js-product-price');
+      const formattedPrice = formatRupiah(product.price);
+      if (priceEl && priceEl.textContent.trim() !== formattedPrice) {
+        priceEl.textContent = formattedPrice;
+      }
+    }
+
+    function renderCatalog({ isBackgroundPoll = false } = {}) {
+      const gridEl = document.getElementById('product-grid');
+      const emptyEl = document.getElementById('empty-state');
+      const countEl = document.getElementById('product-count');
+      if (!gridEl || !emptyEl || !countEl) return;
+
+      const items = getFilteredAndSortedProducts();
+      const nextCountText = `Menampilkan ${items.length} dari ${productsData.length} Expert Advisor`;
+      if (countEl.textContent !== nextCountText) {
+        countEl.textContent = nextCountText;
+      }
+
+      if (items.length === 0) {
+        const wasEmptyHidden = emptyEl.classList.contains('hidden');
+        gridEl.innerHTML = '';
+        gridEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        if (wasEmptyHidden && !isBackgroundPoll && motionApi && !prefersReducedMotion) {
+          motionApi.animate(
+            emptyEl,
+            { opacity: [0, 1], y: [14, 0], scale: [0.97, 1] },
+            { duration: 0.35, easing: [0.22, 1, 0.36, 1] }
+          );
+        }
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      gridEl.classList.remove('hidden');
+
+      const existingCardsMap = new Map();
+      gridEl.querySelectorAll('.product-card-item').forEach((cardEl) => {
+        const id = cardEl.dataset.productId;
+        if (id) {
+          existingCardsMap.set(id, cardEl);
+        }
+      });
+
+      const visibleIds = new Set(items.map((item) => item.id));
+      existingCardsMap.forEach((cardEl, id) => {
+        if (!visibleIds.has(id)) {
+          cardEl.remove();
+          existingCardsMap.delete(id);
+        }
+      });
+
+      const animatedTargets = [];
+
+      items.forEach((product) => {
+        let cardEl = existingCardsMap.get(product.id);
+        const isNewCard = !cardEl;
+
+        if (isNewCard) {
+          cardEl = createProductCardElement(product);
+        } else {
+          patchProductCardElement(cardEl, product);
+        }
+
+        gridEl.appendChild(cardEl);
+
+        if (!isBackgroundPoll || isNewCard) {
+          animatedTargets.push(cardEl);
+        }
+      });
+
+      if (animatedTargets.length > 0 && motionApi && !prefersReducedMotion) {
+        motionApi.animate(
+          animatedTargets,
+          { opacity: [0, 1], y: [18, 0], scale: [0.97, 1] },
+          {
+            duration: 0.42,
+            delay: motionApi.stagger(0.055),
+            easing: [0.22, 1, 0.36, 1],
+          }
+        );
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. MOTION ENTRANCE & IN-VIEW REVEAL ANIMATIONS
+     * =========================================================================
+     */
+    function initMotionAnimations() {
+      if (!motionApi || prefersReducedMotion) return;
+
+      const { animate, stagger, inView } = motionApi;
+
+      const heroItems = document.querySelectorAll('.hero-stagger');
+      if (heroItems.length > 0) {
+        animate(
+          heroItems,
+          { opacity: [0, 1], y: [22, 0] },
+          {
+            duration: 0.55,
+            delay: stagger(0.09),
+            easing: [0.22, 1, 0.36, 1],
+          }
+        );
+      }
+
+      const heroHud = document.querySelector('.hero-hud');
+      if (heroHud) {
+        animate(
+          heroHud,
+          { opacity: [0, 1], y: [24, 0], scale: [0.96, 1] },
+          {
+            duration: 0.65,
+            delay: 0.22,
+            easing: [0.22, 1, 0.36, 1],
+          }
+        );
+      }
+
+      document.querySelectorAll('.reveal-section').forEach((sectionEl) => {
+        inView(
+          sectionEl,
+          () => {
+            animate(
+              sectionEl,
+              { opacity: [0, 1], y: [24, 0] },
+              { duration: 0.55, easing: [0.22, 1, 0.36, 1] }
+            );
+          },
+          { amount: 0.12 }
+        );
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 9. LIQUID CURSOR GRADIENT ANIMATION (BLUE & GOLDEN YELLOW ON WHITE)
+     * =========================================================================
+     */
+    function initLiquidCursorBackground() {
+      const orbPrimary = document.getElementById('orb-primary');
+      const orbSecondary = document.getElementById('orb-secondary');
+      if (!orbPrimary || !orbSecondary || prefersReducedMotion) return;
+
+      const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+
+      let targetX = window.innerWidth * 0.45;
+      let targetY = window.innerHeight * 0.35;
+
+      let currentX1 = targetX;
+      let currentY1 = targetY;
+      let currentX2 = targetX + 120;
+      let currentY2 = targetY + 80;
+
+      if (!isCoarsePointer) {
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+          },
+          { passive: true }
+        );
+      }
+
+      const startTime = performance.now();
+
+      function animateLiquid(now) {
+        if (isCoarsePointer) {
+          const elapsed = (now - startTime) * 0.00045;
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          targetX = w * 0.5 + Math.cos(elapsed) * (w * 0.28);
+          targetY = h * 0.42 + Math.sin(elapsed * 1.3) * (h * 0.22);
+        }
+
+        currentX1 += (targetX - currentX1) * 0.065;
+        currentY1 += (targetY - currentY1) * 0.065;
+
+        currentX2 += (targetX - currentX2) * 0.032;
+        currentY2 += (targetY - currentY2) * 0.032;
+
+        orbPrimary.style.transform = `translate3d(${currentX1.toFixed(1)}px, ${currentY1.toFixed(1)}px, 0)`;
+        orbSecondary.style.transform = `translate3d(${currentX2.toFixed(1)}px, ${currentY2.toFixed(1)}px, 0)`;
+
+        requestAnimationFrame(animateLiquid);
+      }
+
+      requestAnimationFrame(animateLiquid);
+    }
+
+    /**
+     * =========================================================================
+     * 10. IPHONE CONTEXT SORT POPUP & INTERACTIVE CONTROLS
+     * =========================================================================
+     */
+    function initCustomSortDropdown() {
+      const wrapper = document.getElementById('sort-dropdown-wrapper');
+      const trigger = document.getElementById('sort-dropdown-trigger');
+      const menu = document.getElementById('sort-dropdown-menu');
+      const chevron = document.getElementById('sort-dropdown-chevron');
+      const selectedLabelEl = document.getElementById('sort-selected-label');
+
+      if (!wrapper || !trigger || !menu) return;
+
+      let isOpen = false;
+
+      function setDropdownState(open) {
+        isOpen = open;
+        trigger.setAttribute('aria-expanded', String(open));
+
+        if (open) {
+          menu.classList.remove('hidden');
+          if (chevron) chevron.style.transform = 'rotate(180deg)';
+          if (motionApi && !prefersReducedMotion) {
+            motionApi.animate(
+              menu,
+              { opacity: [0, 1], y: [-10, 0], scale: [0.95, 1] },
+              { duration: 0.24, easing: [0.22, 1, 0.36, 1] }
+            );
+          }
+        } else {
+          menu.classList.add('hidden');
+          if (chevron) chevron.style.transform = 'rotate(0deg)';
+        }
+      }
+
+      function updateActiveSortOption(value, label) {
+        catalogState.sortBy = value;
+        if (selectedLabelEl) {
+          selectedLabelEl.textContent = label;
+        }
+
+        menu.querySelectorAll('.sort-option-btn').forEach((optionBtn) => {
+          const isSelected = optionBtn.dataset.sortValue === value;
+          optionBtn.setAttribute('aria-selected', String(isSelected));
+          optionBtn.classList.toggle('bg-[#EDF2FF]', isSelected);
+
+          const checkBadge = optionBtn.querySelector('.sort-check-icon');
+          if (checkBadge) {
+            checkBadge.classList.toggle('hidden', !isSelected);
+            checkBadge.classList.toggle('flex', isSelected);
+          }
+        });
+      }
+
+      trigger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setDropdownState(!isOpen);
+      });
+
+      menu.querySelectorAll('.sort-option-btn').forEach((optionBtn) => {
+        optionBtn.addEventListener('click', () => {
+          const val = optionBtn.dataset.sortValue || 'default';
+          const lbl = optionBtn.dataset.sortLabel || 'Urutan Unggulan';
+          updateActiveSortOption(val, lbl);
+          setDropdownState(false);
+          renderCatalog();
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (isOpen && !wrapper.contains(e.target)) {
+          setDropdownState(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (isOpen && e.key === 'Escape') {
+          setDropdownState(false);
+          trigger.focus();
+        }
+      });
+
+      return {
+        reset: () => updateActiveSortOption('default', 'Urutan Unggulan'),
+      };
+    }
+
+    function initControls() {
+      const searchInput = document.getElementById('search-input');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
+      const navSearchBtn = document.getElementById('nav-search-btn');
+      const siteHeader = document.getElementById('site-header');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const yearEl = document.getElementById('current-year');
+      const heroShopeeLink = document.getElementById('hero-shopee-link');
+      const heroTelegramLink = document.getElementById('hero-telegram-link');
+
+      if (heroShopeeLink) heroShopeeLink.href = STORE_CONFIG.shopeeStoreUrl;
+      if (heroTelegramLink) heroTelegramLink.href = STORE_CONFIG.telegramUrl;
+
+      const sortDropdownCtrl = initCustomSortDropdown();
+      initIosProductModal();
+
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const targetEl = document.querySelector(href);
+          if (targetEl) {
+            e.preventDefault();
+            scrollToSection(href);
+          }
+        });
+      });
+
+      if (searchInput && clearSearchBtn) {
+        searchInput.addEventListener('input', (e) => {
+          catalogState.searchQuery = e.target.value;
+          clearSearchBtn.classList.toggle('hidden', catalogState.searchQuery.length === 0);
+          renderCatalog();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+          catalogState.searchQuery = '';
+          searchInput.value = '';
+          clearSearchBtn.classList.add('hidden');
+          searchInput.focus();
+          renderCatalog();
+        });
+      }
+
+      if (resetFiltersBtn) {
+        resetFiltersBtn.addEventListener('click', () => {
+          catalogState.searchQuery = '';
+          catalogState.selectedCategory = 'Semua';
+          catalogState.sortBy = 'default';
+          if (searchInput) searchInput.value = '';
+          if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+          if (sortDropdownCtrl) sortDropdownCtrl.reset();
+          renderCategoryPills();
+          renderCatalog();
+        });
+      }
+
+      if (navSearchBtn && searchInput) {
+        navSearchBtn.addEventListener('click', () => {
+          scrollToSection('#katalog');
+          setTimeout(() => {
+            searchInput.focus({ preventScroll: true });
+          }, 420);
+        });
+      }
+
+      if (mobileMenuBtn && mobileMenu && iconOpen && iconClose) {
+        const toggleMobileMenu = (forceClose = false) => {
+          const isCurrentlyHidden = mobileMenu.classList.contains('hidden');
+          const shouldOpen = forceClose ? false : isCurrentlyHidden;
+
+          if (shouldOpen) {
+            mobileMenu.classList.remove('hidden');
+            if (siteHeader) siteHeader.classList.add('has-mobile-menu-open');
+            if (lenisInstance) lenisInstance.stop();
+            if (motionApi && !prefersReducedMotion) {
+              motionApi.animate(
+                mobileMenu,
+                { opacity: [0, 1], y: [-10, 0] },
+                { duration: 0.24, easing: [0.22, 1, 0.36, 1] }
+              );
+            }
+          } else {
+            mobileMenu.classList.add('hidden');
+            if (siteHeader) siteHeader.classList.remove('has-mobile-menu-open');
+            if (lenisInstance) lenisInstance.start();
+          }
+
+          iconOpen.classList.toggle('hidden', shouldOpen);
+          iconClose.classList.toggle('hidden', !shouldOpen);
+          mobileMenuBtn.setAttribute('aria-expanded', String(shouldOpen));
+        };
+
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+
+        mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            toggleMobileMenu(true);
+            if (href && href.startsWith('#')) {
+              e.preventDefault();
+              setTimeout(() => scrollToSection(href), 60);
+            }
+          });
+        });
+      }
+    }
+
+    async function bootApp() {
+      initPopupHeaderOnScroll();
+      initSmoothTypewriter();
+      lenisInstance = initLenisSmoothScroll();
+      initNeuralNetworkCanvas();
+      renderCategoryPills();
+      initControls();
+      renderCatalog();
+      initMotionAnimations();
+      initLiquidCursorBackground();
+
+      await fetchAndSyncProducts({ isBackgroundPoll: false });
+      startAutoDataPolling();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
